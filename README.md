@@ -23,7 +23,7 @@ readiness or better agent task outcomes.
 | S3 Voyager replay | 12 public skill revisions replayed as 36 controller events | any machine | RQ3 |
 
 Every number in the paper is generated from raw records by `scripts/paper_macros.py`
-(the `BEGIN GENERATED MACROS` block in `main.tex`); `results/processed/paper_macro_index.json`
+(the `BEGIN GENERATED MACROS` block in the paper); `results/processed/paper_macro_index.json`
 maps each number to its source file. Never edit those macros by hand.
 
 ## Which reproduction path do I need?
@@ -57,7 +57,7 @@ results are deterministic for fixed seeds; timings, environment records, and
 wall-clock-budget search discovery counts are not byte-identical.
 
 The PDF is `build/paper/main.pdf`. All paper text, tables and graphics are inline in
-`docs/TOSEM/main.tex`; the only other paper source is `references.bib`. Original template
+the paper's single LaTeX source; the only other paper source is `references.bib`. Original template
 inputs are preserved in `design/input-template/`. The user research prompt
 (`docs/PROMPT.md`) remains unchanged.
 
@@ -166,7 +166,8 @@ bash hpc/multi/submit.sh --full fir -- --run-id <RUN_ID> --only oracle
 Known failure modes from the Fir runs: `OUT_OF_MEMORY` on a 20 GB slice for the
 largest generator (resubmit the cell), and Ollama silently falling back to CPU on a
 fresh MIG slice (`hpc/slurm/hooks/ollama_common.sh` restarts the server until it reports
-a CUDA device, otherwise the cell fails). Details: `PROJECT_LOG.md`.
+a CUDA device, otherwise the cell fails). The device of every model server is listed in
+`results/raw/hpc/fir/am-20261107-080855/collected/pipeline/inference_devices.tsv`.
 
 **9. Fetch results.** Copies raw records, oracle labels, LLM caches and collected
 outputs to `results/raw/hpc/<cluster>/<RUN_ID>/` and logs to `hpc/logs/<cluster>/<RUN_ID>/`.
@@ -294,7 +295,6 @@ file revision replay, not reconstruction of autonomous skill derivation.
 - `results/processed/`: tidy metrics, statistical tests, summary and macro mapping.
 - `results/validation/`: tests, coverage and targeted mutation output (`make validate`).
 - `hpc/`, `hpc/multi/README.md`: batch pipeline and multi-cluster operation.
-- `PROJECT_LOG.md`: chronological decisions, failures and corrections (read before changing results).
 - `reviews/`: automated reviewer rounds, actions and unresolved concerns.
 
 Limits stated in the paper: for the planted early faults, closure-based withdrawal

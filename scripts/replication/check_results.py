@@ -80,8 +80,8 @@ def compare(old: Path, new: Path) -> list[str]:
             a, b = f.read_text().splitlines(), g.read_text().splitlines()
             head = a[0].split(",") if a else []
             keep = [i for i, h in enumerate(head) if not VOLATILE.search(h)]
-            rows = lambda lines: [[r.split(",")[i] for i in keep if i < len(r.split(","))]
-                                  for r in lines]
+            def rows(lines: list[str]) -> list[list[str]]:
+                return [[r.split(",")[i] for i in keep if i < len(r.split(","))] for r in lines]
             if rows(a) != rows(b):
                 out.append(f"{rel}: CSV content differs")
     return out
@@ -107,7 +107,7 @@ def main() -> int:
         for name in SLICES:
             run("-m", "experiments.live.process", "report", f"results/raw/{name}")
         print("3/3 paper numbers")
-        scratch = tmp / "main.tex"
+        scratch = tmp / "paper_macros.tex"
         shutil.copy(PAPER, scratch)
         run("-c", "import sys; sys.path.insert(0, 'scripts'); from pathlib import Path; "
                   f"import paper_macros as m; m.PAPER = Path({str(scratch)!r}); m.main()")

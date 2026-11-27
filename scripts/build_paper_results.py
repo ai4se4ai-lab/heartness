@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from paper_source import paper_file
+
 
 def main():
     summary = json.loads(Path("results/processed/summary.json").read_text())
@@ -77,7 +79,7 @@ def main():
             cells.append(f"{r['detection']['positives']}/30")
         generated += mutant + " & " + " & ".join(cells) + " \\\\\n"
     generated += "}\n"
-    path = Path("docs/TOSEM/main.tex")
+    path = paper_file()
     paper = path.read_text()
     start = paper.index("% BEGIN MEASURED RESULTS")
     stop = paper.index("% END MEASURED RESULTS") + len("% END MEASURED RESULTS")

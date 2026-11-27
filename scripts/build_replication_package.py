@@ -19,9 +19,10 @@ import re
 import shutil
 from pathlib import Path
 
+from paper_source import paper_file
+
 ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / "docs" / "replication-package"
-PAPER_SRC = ROOT / "docs" / "TOSEM"
 
 CODE = ["src", "tests", "benchmark", "experiments", "formal", "examples", "scripts", "hpc"]
 FILES = ["Makefile", "pyproject.toml", "requirements.txt", "requirements.lock"]
@@ -40,11 +41,11 @@ SKIP_NAMES = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".hy
               "verify_artifact.py",  # audits the typeset manuscript, which is not shipped
               "delivery_manifest.json",  # hashes of an earlier manuscript delivery
               "summary-campaign-20261106T210441873255Z.json"}  # summary of a superseded campaign
-# The package ships no manuscript: paper_macros.py writes into results/processed/paper_macros.tex.
+# The package ships no manuscript; paper_source.py then falls back to the shipped macro block.
 BEGIN, END = "%% BEGIN GENERATED MACROS", "%% END GENERATED MACROS"
 MACROS = "results/processed/paper_macros.tex"
-OLD_PAPER_DIR = re.compile(r"docs/(?!paper/|TOSEM/)[A-Z]{3}/")
-PATCH = {"scripts/paper_macros.py", "Makefile"}
+OLD_PAPER_DIR = re.compile(r"docs/(?!paper/)[A-Z]{3,5}/")
+PATCH = {"Makefile"}
 
 
 def ignore(_dir: str, names: list[str]) -> set[str]:
@@ -62,8 +63,10 @@ def copy(src: Path, dst: Path) -> None:
 
 
 def makefile(text: str) -> str:
-    text = text.replace("\npaper:\n\tcd docs/TOSEM && latexmk -pdf -interaction=nonstopmode -halt-on-error "
+    text = text.replace("\npaper:\n\tcd $(PAPER_DIR) && latexmk -pdf -interaction=nonstopmode -halt-on-error "
                         "-outdir=../../build/paper main.tex\n", "\n")
+    text = "\n".join(line for line in text.split("\n")
+                     if "PAPER_DIR" not in line and "Folder of the paper source" not in line)
     text = text.replace(" paper all\n", " all\n").replace(" macros paper\n", " macros\n")
     # build_paper_results.py is superseded; paper_macros.py covers its numbers.
     text = text.replace("\t$(PYTHON) scripts/build_paper_results.py\n", "")
@@ -73,6 +76,7 @@ def makefile(text: str) -> str:
 
 
 def main() -> None:
+    os.chdir(ROOT)
     if PKG.exists():
         shutil.rmtree(PKG)
     PKG.mkdir(parents=True)
@@ -83,15 +87,14 @@ def main() -> None:
     for name in RESULTS:
         copy(ROOT / name, PKG / name)
     # No manuscript in the package: ship the paper's generated number block as a data file.
-    paper = (PAPER_SRC / "main.tex").read_text()
+    paper = paper_file().read_text()
     block = paper[paper.index(BEGIN):paper.index(END) + len(END)]
     (PKG / MACROS).write_text(block + "\n")
     for name in ("README.md", "check_results.py"):
         copy(ROOT / "scripts" / "replication" / name, PKG / name)
     for rel in PATCH:
         p = PKG / rel
-        text = p.read_text().replace("docs/TOSEM/main.tex", MACROS)
-        p.write_text(makefile(text) if rel == "Makefile" else text)
+        p.write_text(makefile(p.read_text()))
     # Recorded git status and source snapshots name the manuscript directory of the time; the
     # package ships no manuscript, so that directory is renamed to docs/paper in these copies.
     for f in (PKG / "results" / "raw").rglob("*"):

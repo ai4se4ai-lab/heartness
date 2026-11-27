@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+from paper_source import paper_file
+
 
 def main():
     summary = json.loads(Path("results/processed/summary.json").read_text())
@@ -14,8 +16,9 @@ def main():
     assert all(not r["mismatches"] for r in summary["correspondence"])
     for r in summary["checking"] + summary["counterexamples"] + summary["scale"]:
         assert Path(r["raw"]).exists()
-    paper = Path("docs/TOSEM/main.tex").read_text()
-    bibliography = Path("docs/TOSEM/references.bib").read_text()
+    source = paper_file()
+    paper = source.read_text()
+    bibliography = (source.parent / "references.bib").read_text()
     keys = set(re.findall(r"@\w+\{([^,]+)", bibliography))
     used = {key for group in re.findall(r"\\cite\{([^}]+)\}", paper) for key in group.split(",")}
     assert used <= keys, used-keys

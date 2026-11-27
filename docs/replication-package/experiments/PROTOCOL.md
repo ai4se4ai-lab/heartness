@@ -60,7 +60,7 @@ human validation and operational multi-harness evidence remain external limitati
 
 ## Proposed study: withdrawal during live evolution (not run)
 
-Referenced from the TOSEM manuscript (Section 5.4.3). This study has not been run, and no reported
+Referenced from the paper (Section 5.4.3). This study has not been run, and no reported
 result depends on it. Moved here from the manuscript on 2026-11-27 to save space; content unchanged.
 
 - **Intervention point.** Curation policy with the fault at task 8. Withdraw the roots after task 15,

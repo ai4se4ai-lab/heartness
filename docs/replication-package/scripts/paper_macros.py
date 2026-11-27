@@ -1,4 +1,4 @@
-"""Generate every measured number in results/processed/paper_macros.tex from processed result files.
+"""Generate every measured number in the paper from processed result files.
 
 Writes the block between '%% BEGIN GENERATED MACROS' and '%% END GENERATED MACROS' and
 records, for each macro, the file it was read from (results/processed/paper_macro_index.json).
@@ -11,7 +11,9 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-PAPER = Path("results/processed/paper_macros.tex")
+from paper_source import paper_file
+
+PAPER: Path | None = None  # None: located by paper_source.paper_file()
 SYN = Path("results/processed/summary.json")
 # Reported live study (Fir, H100): E = HumanEval+ x ExpeL-style, C = HumanEval+ x curate.
 LIVE = {"E": Path("results/processed/live/live-fir"),
@@ -498,12 +500,13 @@ def main() -> None:
         add("LiveLSavedPct", f"{100 * (1 - r['H']['suspended']['mean'] / r['T_since_fault']['suspended']['mean']):.0f}",
             str(late))
     body = "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in macros.items())
-    paper = PAPER.read_text()
+    target = PAPER or paper_file()
+    paper = target.read_text()
     start = paper.index("%% BEGIN GENERATED MACROS")
     stop = paper.index("%% END GENERATED MACROS")
     paper = (paper[:start] + "%% BEGIN GENERATED MACROS (scripts/paper_macros.py; do not edit by hand)\n"
              + body + "\n" + generated + paper[stop:])
-    PAPER.write_text(paper)
+    target.write_text(paper)
     Path("results/processed/paper_macro_index.json").write_text(json.dumps(
         {"macros": macros, "sources": sources}, indent=1) + "\n")
     print(len(macros), "macros")

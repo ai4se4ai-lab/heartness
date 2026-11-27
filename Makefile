@@ -1,4 +1,6 @@
 PYTHON := .venv/bin/python
+# Folder of the paper source (the single docs/<folder>/main.tex)
+PAPER_DIR = $(patsubst %/,%,$(dir $(firstword $(wildcard docs/*/main.tex))))
 
 .PHONY: live-fir setup test validate mutation experiments realistic live live-llama live-supplement live-results results macros paper all
 setup:
@@ -46,7 +48,7 @@ results:
 	$(PYTHON) scripts/build_paper_results.py
 
 paper:
-	cd docs/TOSEM && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../../build/paper main.tex
+	cd $(PAPER_DIR) && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../../build/paper main.tex
 
 all: validate mutation experiments realistic live live-llama live-supplement live-results results macros paper
 
