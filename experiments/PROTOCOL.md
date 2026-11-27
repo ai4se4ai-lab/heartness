@@ -57,3 +57,36 @@ E16 recovery continuation and same-scope/time-budget BFS in E11. These are
 post-review changes, not retrospectively claimed preregistration. Original raw
 campaigns remain intact and are excluded from revised main summaries. Missing
 human validation and operational multi-harness evidence remain external limitations.
+
+## Proposed study: withdrawal during live evolution (not run)
+
+Referenced from the TOSEM manuscript (Section 5.4.3). This study has not been run, and no reported
+result depends on it. Moved here from the manuscript on 2026-11-27 to save space; content unchanged.
+
+- **Intervention point.** Curation policy with the fault at task 8. Withdraw the roots after task 15,
+  when the first composed profiles are deployed and nine evolution tasks remain, so that later
+  admissions, a composition at task 24 and restore requests can all occur.
+- **Arms.** Fork the recorded engine state and response cache at the intervention point into four
+  arms with identical starting state: full Heartness (H); rollback to before the fault (T), followed
+  by continued evolution; a capture-only arm that removes the same affected set from the store and all
+  deployments once but has no admission or rollback guards; and H_local.
+- **Schedule and fixtures.** All arms continue with the same task order. At task 18 the corrupted
+  feedback of the original fault is presented again (re-derivation from the same evidence); at task 21
+  an independent corrupted message of the same type is presented (reacquisition from new evidence).
+  Two lifecycle requests are issued in every arm that can express them: a rollback to the snapshot
+  taken after the first contaminated skill (task 19) and a redeployment of the pre-withdrawal
+  profiles (task 22).
+- **Endpoints.** (i) Rejection: whether each request or admission touching withdrawn lineage is
+  refused. (ii) Activation: whether any member of Cl(F) becomes active or deployed, per deployment and
+  per task. (iii) Residual contaminated state per deployment over tasks 16-24, labelled by the same
+  oracle. (iv) Retained state: clean revisions active at task 24. (v) Follow-up behaviour:
+  fault-signature rate and pass@1 on the held-out tasks after task 24.
+- **Revival versus reacquisition.** A contaminated revision counts as revival if its recorded lineage
+  reaches a withdrawn root or experience, and as reacquisition otherwise; only revival can be
+  prevented by lineage.
+- **Missing opportunities and unequal capabilities.** If a policy never proposes a candidate exposed
+  to withdrawn lineage, the run is reported as having no opportunity for that transition rather than
+  as a success. Arms that cannot express a request are compared on activation, residual and retained
+  state, not on rejection counts.
+- **Units.** The forked run, paired across arms by generator, seed and fault. Generation after the
+  fork is not cached, so arms may diverge, and divergence itself is reported.

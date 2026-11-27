@@ -1,7 +1,7 @@
 @misc{wei2026harness,
   author={Chuyang Wei and Haoxiang Guan and Minghang Zhu and Kexin Zhou and Jiyan He and Xiren Zhou and Huanhuan Chen and Yifei Shen},
-  title={Harness Self-Evolution: Theory, Algorithms, Evaluation, Applications, and Impact},
-  year={2026}, howpublished={arXiv:2610.18813},
+  title={Self-Evolving Agent Harness},
+  year={2026}, howpublished={arXiv:2610.18813v1, preprint},
   url={https://arxiv.org/abs/2610.18813}}
 
 @inproceedings{zhao2024expel,
@@ -51,7 +51,8 @@
   author={Haoyu Wang and Christopher M. Poskitt and Jun Sun},
   title={{AgentSpec}: Customizable Runtime Enforcement for Safe and Reliable {LLM} Agents},
   booktitle={Proceedings of the IEEE/ACM 48th International Conference on Software Engineering (ICSE)},
-  year={2026}}
+  pages={2938--2950}, publisher={ACM}, year={2026},
+  doi={10.1145/3744916.3764546}}
 
 @misc{prov2013,
   editor={Luc Moreau and Paolo Missier}, title={{PROV-DM}: The {PROV} Data Model},
@@ -61,7 +62,7 @@
 @misc{souza2025provagent,
   author={Renan Souza and Amal Gueroudji and Stephen DeWitt and Daniel Rosendo and Tirthankar Ghosal and Robert Ross and Prasanna Balaprakash and Rafael Ferreira da Silva},
   title={{PROV-AGENT}: Unified Provenance for Tracking {AI} Agent Interactions in Agentic Workflows},
-  year={2025}, howpublished={arXiv:2508.02866}, url={https://arxiv.org/abs/2508.02866}}
+  year={2025}, howpublished={Proceedings of the 21st IEEE International Conference on e-Science; arXiv:2508.02866v3}, url={https://arxiv.org/abs/2508.02866}}
 
 @misc{wei2026radiant,
   author={Ran Wei and Le Zhu and Haochi Wang and Ruizhe Yang and Jiapeng Guan and Siyuan Ji and Yuchen Hu and Zhe Jiang and Xiangyang Ji},
@@ -264,7 +265,7 @@
 }
 
 @misc{costa2025fides,
-  author = {Costa, Manuel and others},
+  author = {Costa, Manuel and K{\"o}pf, Boris and Kolluri, Aashish and Paverd, Andrew and Russinovich, Mark and Salem, Ahmed and Tople, Shruti and Wutschitz, Lukas and Zanella-B{\'e}guelin, Santiago},
   title = {Securing {AI} Agents with Information-Flow Control},
   year = {2025},
   eprint = {2505.23643},
@@ -346,6 +347,36 @@
   doi       = {10.1145/1265530.1265535}
 }
 
+@inproceedings{perkins2009clearview,
+  author    = {Jeff H. Perkins and Sunghun Kim and Sam Larsen and Saman Amarasinghe and Jonathan Bachrach and Michael Carbin and Carlos Pacheco and Frank Sherwood and Stelios Sidiroglou and Greg Sullivan and Weng-Fai Wong and Yoav Zibin and Michael D. Ernst and Martin Rinard},
+  title     = {Automatically Patching Errors in Deployed Software},
+  booktitle = {Proceedings of the 22nd ACM SIGOPS Symposium on Operating Systems Principles (SOSP)},
+  year      = {2009},
+  pages     = {87--102},
+  address   = {Big Sky, Montana, USA},
+  publisher = {ACM},
+  doi       = {10.1145/1629575.1629585}
+}
+
+@inproceedings{candea2004microreboot,
+  author    = {George Candea and Shinichi Kawamoto and Yuichi Fujiki and Greg Friedman and Armando Fox},
+  title     = {Microreboot -- A Technique for Cheap Recovery},
+  booktitle = {Proceedings of the 6th Symposium on Operating Systems Design and Implementation (OSDI)},
+  year      = {2004},
+  pages     = {31--44},
+  address   = {San Francisco, California, USA},
+  publisher = {USENIX Association}
+}
+
+@article{moreau2013prov,
+  author  = {Moreau, Luc and Missier, Paolo},
+  title   = {PROV-DM: The {PROV} Data Model},
+  journal = {W3C Recommendation},
+  year    = {2013},
+  month   = apr,
+  url     = {https://www.w3.org/TR/2013/REC-prov-dm-20130430/}
+}
+
 @article{blair2009modelsruntime,
   author  = {Blair, Gordon and Bencomo, Nelly and France, Robert B.},
   title   = {Models@run.time},
@@ -355,4 +386,217 @@
   pages   = {22--27},
   year    = {2009},
   doi     = {10.1109/MC.2009.326}
+}
+
+% ---- Added for the persistent-state governance synthesis (verified 2026-11-26
+% ---- against arXiv metadata, ACL Anthology or the publisher record; versions read are given).
+@misc{wang2026rollbackrepair,
+  author={Yiqi Wang and Caili Yu and Jiaqi Zhang and Yiqun Duan and Mingkai Zheng and Zhangkai Wu and Kaize Shi and Taotao Cai},
+  title={From Faulty Memories to Corrected Actions: Dependency-Guided Rollback Repair for Memory-Augmented Agents},
+  year={2026}, howpublished={arXiv:2608.10502v2, preprint}, url={https://arxiv.org/abs/2608.10502}}
+
+@misc{ouyang2026memlineage,
+  author={Ciyan Ouyang and Rui Hou},
+  title={{MemLineage}: Lineage-Guided Enforcement for {LLM} Agent Memory},
+  year={2026}, howpublished={arXiv:2605.14421v1, preprint}, url={https://arxiv.org/abs/2605.14421}}
+
+@inproceedings{xiong2026memory,
+  author={Zidi Xiong and Yuping Lin and Wenya Xie and Pengfei He and Zirui Liu and Jiliang Tang and Himabindu Lakkaraju and Zhen Xiang},
+  title={How Memory Management Impacts {LLM} Agents: An Empirical Study of Experience-Following Behavior},
+  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={623--645}, year={2026}, doi={10.18653/v1/2026.acl-long.27}}
+
+@inproceedings{shao2026misevolve,
+  author={Shuai Shao and Qihan Ren and Chen Qian and Boyi Wei and Dadi Guo and Jingyi Yang and Xinhao Song and Linfeng Zhang and Weinan Zhang and Dongrui Liu and Jing Shao},
+  title={Your Agent May Misevolve: Emergent Risks in Self-evolving {LLM} Agents},
+  booktitle={The Fourteenth International Conference on Learning Representations (ICLR)},
+  year={2026}, note={arXiv:2509.26354v2}}
+
+@misc{mao2026skillmisevo,
+  author={Xutao Mao and Liangjie Zhao and Xiang Zheng and Cong Wang},
+  title={Practice Makes Unsafe: Skill Misevolution in Self-Improving {LLM} Agents},
+  year={2026}, howpublished={arXiv:2608.12851v2, preprint}, url={https://arxiv.org/abs/2608.12851}}
+
+@misc{das2026selfprop,
+  author={Debeshee Das and Jacqueline Tay and Bruce Tsai and David Huang and Javier Rando},
+  title={Self-Propagating Misalignment in {LLM} Agents, and Why Auditing or Disabling Memory Is Not Enough},
+  year={2026}, howpublished={arXiv:2610.04083v1, preprint}, url={https://arxiv.org/abs/2610.04083}}
+
+@misc{lin2026memsecurity,
+  author={Zehao Lin and Xixuan Hao and Renyu Fu and Shaobo Cui and Kai Chen and Chunyu Li and Zhiyu Li and Feiyu Xiong},
+  title={A Survey on Long-Term Memory Security in {LLM} Agents: Attacks, Defenses, and Governance Across the Memory Lifecycle},
+  year={2026}, howpublished={arXiv:2604.16548v6, preprint (expanded version)}, url={https://arxiv.org/abs/2604.16548}}
+
+@misc{wang2026tracesurvey,
+  author={Yiqi Wang and Jiaqi Zhang and Zhangkai Wu and Taotao Cai and Zirui Liu and Zequn Sun and Mingkai Zheng and Manqing Dong and Yu-Xuan Qiu and Xuefei Yin and Yanming Zhu},
+  title={From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in {LLM} Agents},
+  year={2026}, howpublished={arXiv:2606.04990v6, preprint}, url={https://arxiv.org/abs/2606.04990}}
+
+@misc{zhang2026libos,
+  author={Yingqi Zhang},
+  title={Agent {libOS}: A Runtime Substrate for Capability-Controlled Self-Evolving {LLM} Agents},
+  year={2026}, howpublished={arXiv:2606.03895v3, preprint}, url={https://arxiv.org/abs/2606.03895}}
+
+@misc{hakim2026anneal,
+  author={Safayat Bin Hakim and Keyan Guo and Wenkai Tan and Alvaro Velasquez and Shouhuai Xu and Houbing Herbert Song},
+  title={{ANNEAL}: Adapting {LLM} Agents via Governed Symbolic Patch Learning},
+  year={2026}, howpublished={arXiv:2605.16309v2, preprint}, url={https://arxiv.org/abs/2605.16309}}
+
+@misc{wu2025gcc,
+  author={Junde Wu and Minhao Hu and Jiayuan Zhu and Jiazhen Pan and Yuyuan Liu and Min Xu and Yueming Jin},
+  title={Git Context Controller: Manage the Context of {LLM}-based Agents like Git},
+  year={2025}, howpublished={arXiv:2508.00031v2, preprint}, url={https://arxiv.org/abs/2508.00031}}
+
+@misc{zhang2026compositional,
+  author={Zhixiang Zhang and Zesen Liu and Wai Ip Lai and Hongxu Chen and Dongdong She},
+  title={Compositional Safety Failures in Harness Evolution: Identification and Runtime Monitoring},
+  year={2026}, howpublished={arXiv:2609.33123v3, preprint}, url={https://arxiv.org/abs/2609.33123}}
+
+@misc{pei2026saferi,
+  author={Jiapeng Pei and Yuhang Yao and Sitan Liu and Hanxin Chen and Hao Li and Guogeng Li and Jiapei Liu and Ruijie Chen and Hongshan Lin and Shangding Gu and Yang Mo and Tianyu Shi},
+  title={Safe Personal {RSI}: Evaluating and Repairing Personal-Agent Updates},
+  year={2026}, howpublished={arXiv:2611.23651v2, technical report}, url={https://arxiv.org/abs/2611.23651}}
+
+@misc{nguyen2026vepa,
+  author={Duy Nguyen and Lesly Miculicich and Bhavana Dalvi Mishra and Shuo Li and Krishnamurthy Dj Dvijotham and Mohit Bansal and Tomas Pfister and Long T. Le},
+  title={{VEPA}: Verified Evolving Formal Policy for Lifelong {LLM} Agent Guardrails},
+  year={2026}, howpublished={arXiv:2610.12813v1, preprint}, url={https://arxiv.org/abs/2610.12813}}
+
+@misc{wang2026tampering,
+  author={Xing Wang and Xiaoyi Zhang and Jie Shao},
+  title={Auditing Harness Tampering in Self-Improving Agents},
+  year={2026}, howpublished={arXiv:2609.00069v1, preprint}, url={https://arxiv.org/abs/2609.00069}}
+
+@misc{yu2026origin,
+  author={Hanyi Yu and Jiaming Cui},
+  title={Origin Attribution for Unsafe Behavior in Self-Evolving Multi-Agent Coding Systems},
+  year={2026}, howpublished={arXiv:2610.17488v1, preprint}, url={https://arxiv.org/abs/2610.17488}}
+
+@misc{zhang2026skillpoison,
+  author={Lizhi Zhang and Xin He and Dianxuan Fu and Yuyuan Feng and Jiatong Li and Qi Wang and Xin Wang and Qinggang Zhang},
+  title={{SkillPoison}: Progressive Skill Poisoning via Successful Experiences},
+  year={2026}, howpublished={arXiv:2610.07645v1, preprint}, url={https://arxiv.org/abs/2610.07645}}
+
+@misc{yang2026zombie,
+  author={Xianglin Yang and Yufei He and Shuo Ji and Bryan Hooi and Jin Song Dong},
+  title={Zombie Agents: Persistent Control of Self-Evolving {LLM} Agents via Self-Reinforcing Injections},
+  year={2026}, howpublished={Lifelong Agent Workshop at ICLR 2026; arXiv:2602.15654v2}, url={https://arxiv.org/abs/2602.15654}}
+
+@inproceedings{she2026provenanceguard,
+  author={Yining She and Yiliang Liang and Eunsuk Kang},
+  title={Safeguarding {LLM} Agents from Misalignment through Provenance Analysis},
+  booktitle={Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  pages={3036--3048}, year={2026}, doi={10.1145/3832783.3837535}}
+
+@misc{lin2026selfevolvesafety,
+  author={Ruixiao Lin and Xinhao Deng and Qingming Li and Jianan Ma and Yunhao Feng and Yuqi Qing and Zhenyuan Li and Yechao Zhang and Shiwen Cui and Changhua Meng and Tianwei Zhang and Xingjun Ma and Qi Li and Ke Xu and Shouling Ji},
+  title={Safety in Self-Evolving {LLM} Agent Systems: Threats, Amplification, and Case Studies},
+  year={2026}, howpublished={arXiv:2606.23075v1, preprint}, url={https://arxiv.org/abs/2606.23075}}
+
+@misc{wei2025amemguard,
+  author={Qianshan Wei and Tengchao Yang and Yaochen Wang and Xinfeng Li and Lijun Li and Zhenfei Yin and Yi Zhan and Thorsten Holz and Zhiqiang Lin and XiaoFeng Wang},
+  title={{A-MemGuard}: A Proactive Defense Framework for {LLM}-Based Agent Memory},
+  year={2025}, howpublished={arXiv:2510.02373v1, preprint}, url={https://arxiv.org/abs/2510.02373}}
+
+@misc{li2025memos,
+  author={Zhiyu Li and Chenyang Xi and Chunyu Li and Ding Chen and Boyu Chen and Shichao Song and Simin Niu and Hanyu Wang and Jiawei Yang and Chen Tang and others},
+  title={{MemOS}: A Memory {OS} for {AI} System},
+  year={2025}, howpublished={arXiv:2507.03724v4, preprint}, url={https://arxiv.org/abs/2507.03724}}
+
+@misc{lin2026aubench,
+  author={Junkai Lin and Ge Xu and Zheng Xu and Junkai Chen and Xiangyuan Lan},
+  title={Can Agents Truly Forget? Explore Machine Unlearning for {LLM} Agents},
+  year={2026}, howpublished={arXiv:2610.17659v1, preprint}, url={https://arxiv.org/abs/2610.17659}}
+
+@article{usman2017taxonomies,
+  author={Muhammad Usman and Ricardo Britto and J{\"u}rgen B{\"o}rstler and Emilia Mendes},
+  title={Taxonomies in Software Engineering: A Systematic Mapping Study and a Revised Taxonomy Development Method},
+  journal={Information and Software Technology}, volume={85}, pages={43--59}, year={2017},
+  doi={10.1016/j.infsof.2017.01.006}}
+
+@article{petersen2015mapping,
+  author={Kai Petersen and Sairam Vakkalanka and Ludwik Kuzniarz},
+  title={Guidelines for Conducting Systematic Mapping Studies in Software Engineering: An Update},
+  journal={Information and Software Technology}, volume={64}, pages={1--18}, year={2015},
+  doi={10.1016/j.infsof.2015.03.007}}
+
+@inproceedings{wohlin2014snowballing,
+  author={Claes Wohlin},
+  title={Guidelines for Snowballing in Systematic Literature Studies and a Replication in Software Engineering},
+  booktitle={Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering (EASE)},
+  pages={38:1--38:10}, publisher={ACM}, year={2014},
+  doi={10.1145/2601248.2601268}}
+
+@inproceedings{king2003backtracker,
+  author    = {King, Samuel T. and Chen, Peter M.},
+  title     = {Backtracking Intrusions},
+  booktitle = {Proceedings of the 19th ACM Symposium on Operating Systems Principles (SOSP)},
+  pages     = {223--236},
+  year      = {2003},
+  doi       = {10.1145/945445.945467}
+}
+
+@inproceedings{goel2005taser,
+  author    = {Goel, Ashvin and Po, Kenneth and Farhadi, Kamran and Li, Zheng and de Lara, Eyal},
+  title     = {The {Taser} Intrusion Recovery System},
+  booktitle = {Proceedings of the 20th ACM Symposium on Operating Systems Principles (SOSP)},
+  pages     = {163--176},
+  year      = {2005},
+  doi       = {10.1145/1095810.1095826}
+}
+
+@inproceedings{kim2010retro,
+  author    = {Kim, Taesoo and Wang, Xi and Zeldovich, Nickolai and Kaashoek, M. Frans},
+  title     = {Intrusion Recovery Using Selective Re-execution},
+  booktitle = {Proceedings of the 9th USENIX Symposium on Operating Systems Design and Implementation (OSDI)},
+  pages     = {89--104},
+  year      = {2010}
+}
+
+@inproceedings{chandra2011warp,
+  author    = {Chandra, Ramesh and Kim, Taesoo and Shah, Meelap and Narula, Neha and Zeldovich, Nickolai},
+  title     = {Intrusion Recovery for Database-backed Web Applications},
+  booktitle = {Proceedings of the 23rd ACM Symposium on Operating Systems Principles (SOSP)},
+  pages     = {101--114},
+  year      = {2011},
+  doi       = {10.1145/2043556.2043567}
+}
+
+@article{doyle1979tms,
+  author  = {Doyle, Jon},
+  title   = {A Truth Maintenance System},
+  journal = {Artificial Intelligence},
+  volume  = {12},
+  number  = {3},
+  pages   = {231--272},
+  year    = {1979},
+  doi     = {10.1016/0004-3702(79)90008-0}
+}
+
+@inproceedings{muniswamy2006pass,
+  author    = {Muniswamy-Reddy, Kiran-Kumar and Holland, David A. and Braun, Uri and Seltzer, Margo},
+  title     = {Provenance-Aware Storage Systems},
+  booktitle = {Proceedings of the USENIX Annual Technical Conference},
+  pages     = {43--56},
+  year      = {2006}
+}
+
+@article{parnas1972criteria,
+  author  = {Parnas, David L.},
+  title   = {On the Criteria to Be Used in Decomposing Systems into Modules},
+  journal = {Communications of the ACM},
+  volume  = {15},
+  number  = {12},
+  pages   = {1053--1058},
+  year    = {1972},
+  doi     = {10.1145/361598.361623}
+}
+
+@inproceedings{derosso2016git,
+  author    = {Perez De Rosso, Santiago and Jackson, Daniel},
+  title     = {Purposes, Concepts, Misfits, and a Redesign of {Git}},
+  booktitle = {Proceedings of the 2016 ACM SIGPLAN International Conference on Object-Oriented Programming, Systems, Languages, and Applications (OOPSLA)},
+  pages     = {292--310},
+  year      = {2016},
+  doi       = {10.1145/2983990.2984018}
 }

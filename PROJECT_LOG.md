@@ -230,3 +230,61 @@ Four clusters tried for smoke runs; Fir/Rorqual/Narval completed, Nibi never sta
   `docs/TOSEM/references.bib` already matched the TSE bibliography and remains the local source.
 - Kept only `main.tex` and `references.bib` in `docs/TOSEM/`; validated with `latexmk`,
   writing the PDF and auxiliary files to `build/tosem/`. No unresolved citations or references.
+
+## 2026-11-27 — TOSEM revision: taxonomy of persistent-state governance
+
+- Edits limited to `docs/TOSEM/main.tex` and `docs/TOSEM/references.bib`. No code, raw or
+  processed results changed; the generated macro block is byte-identical and still matches a
+  scratch regeneration from `results/processed/`. Build: `latexmk` into `build/tosem/`, 52 pages,
+  no undefined citations/references or overfull boxes.
+- New Section 3 (taxonomy), structured after the author's `docs/tax-sample.tex`: study collection
+  (flow figure, corpus tree), persistence paths L1-L7 as the unit of analysis, a path tree mapping
+  propagation forms to mechanism/property/experiment, five dimensions, four contamination levels
+  (exposed, possibly influenced, contaminated, affects behaviour), findings F1-F4, design
+  requirements DR1-DR7, a coverage table, gaps G1-G5, and the fault model (A1-A3 and the property
+  table moved here from the Approach).
+- Approach now opens each component with the requirement it serves; Evaluation opens with a
+  requirement -> RQ -> subject -> comparison -> outcome -> evidence -> limit table, states units
+  and denominators, and adds an enforcement-evidence table. A mid-evolution withdrawal protocol
+  (Section 5.4.5) is **proposed, not run**. Related Work consolidated; old capability table removed.
+- Search (2026-11-26): Scopus, 9 queries, 366 records, first 25 per query screened, 20 kept,
+  2 coded, 10 "unable to verify" (API key allowed metadata only, no abstracts); 8 seeds re-read,
+  8 via web search, 1 backward chasing, 12 forward chasing (Semantic Scholar, 159 citing records;
+  3 further seeds rate-limited). Corpus 31 studies (24 core, 7 adjacent). Single coder with
+  AI-assisted extraction, no agreement statistic; disclosed in the threats section.
+- Claims corrected or narrowed: `wei2026harness` title and content (arXiv 2610.18813v1 is
+  "Self-Evolving Agent Harness", not a survey, and does not name provenance/withdrawal as open
+  problems; now cites its §5 remediation text); novelty stated as a combination of capabilities
+  within the screened corpus (MemLineage enforces write-time lineage; dependency-guided rollback
+  repair works within one session); E07 described as one fixture with 1-4 extra deployments;
+  "recorded provenance more reliable than content analysis" replaced by the measured contrast.
+  AgentSpec, FIDES and PROV-AGENT bib entries corrected; 26 verified entries added.
+- Open: refusal of re-admission, re-derivation and unsafe rollback **during** live evolution is
+  shown only by unit tests, scenarios and bounded checks. `scripts/paper_macros.py` still targets
+  `docs/TSE/main.tex`; regenerated blocks must be copied into `docs/TOSEM/main.tex` by hand.
+
+## 2026-11-27 — TOSEM revision: six-criterion review and condensation to 38 pages
+
+- Six reviewer agents (novelty, rigor, relevance, verifiability, presentation, readability) reviewed
+  `docs/TOSEM/main.tex`; the body was rewritten from their reports. Content shrank from ~51 to 38
+  pages (references start p. 39). Generated macro block unchanged; no number edited by hand.
+  Pre-revision source kept in `build/TOSEM-backup/main.tex` (gitignored).
+- Structure: formal model (exposure, closure, contracts, harness model) moved from Background into
+  Section 4.3; fault model and properties moved to Section 4.2; new Section 4.10 end-to-end example
+  with the event-log table. Overview figure redrawn compactly (about a third of a page). Removed the
+  collection flow figure, the taxonomy-summary figure and the subjects table; merged the per-generator
+  tables (three slices) and the two threshold figures; algorithms reduced from seven to four.
+- Running example re-indexed by task (fault memory m_8, behavioural child m_9, clean m_10, skill
+  k_12, snapshot v_12); the live EME run now uses m', m''. Literature findings renamed O1-O4; fault
+  types named print / stringify / floor-division (no F1-F3 clash with the F1 score); E07 renamed E-W.
+- Claims corrected: LLM judge more precise in every slice, similarity detectors only for early faults;
+  late-fault recall 0.96 and its signature drop (Holm p=0.046) reported in the RQ1 box; Prop. 1
+  restricted to accepted revisions (engine `s.artifacts`), T reinstates replaced revisions; P8
+  evidence qualified (projection has one deployment); coverage self-rating for DR5/DR6 lowered to half;
+  scope of each checking experiment stated; A12 effect sizes added; selection of late-slice generators
+  and the selectivity assumption disclosed in the main text.
+- Added related work: intrusion recovery (BackTracker, Taser, Retro, Warp), truth maintenance, PASS,
+  Parnas, Git conceptual design; 8 bib entries added. Mid-evolution protocol moved to
+  `experiments/PROTOCOL.md`.
+- Open (artifact): the Data Availability statement now names `taxonomy/` (queries, screening
+  decisions, coding sheet), which does not exist yet, and an anonymous URL placeholder; no LICENSE file.

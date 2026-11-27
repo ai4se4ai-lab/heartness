@@ -107,6 +107,28 @@ The generated build PDF is `build/paper/main.pdf`; the delivered copy is
 `results/paper/heartness.pdf`. A fresh experiment run creates a new campaign, never
 replacing raw files. Timings and wall-clock-budget search counts vary across hosts.
 
+## TOSEM revision — 2026-11-27
+
+The ACM TOSEM manuscript ([source](docs/TOSEM/main.tex),
+[bibliography](docs/TOSEM/references.bib); build `build/tosem/main.pdf`, 52 pages) adds a
+fifth contribution: a **taxonomy of persistent-state governance in self-evolving agent
+harnesses** (Section 3), built from a focused literature synthesis of 31 studies (24 core,
+7 adjacent; Scopus, web search and snowballing, searched 2026-11-26).
+
+- Unit of analysis: seven persistence paths (L1–L7); five dimensions (state/identity,
+  capture boundary, time scope, lifecycle response, assurance); four contamination levels
+  (exposed, possibly influenced, contaminated, affects behaviour).
+- Derived design requirements DR1–DR7 and gaps G1–G5. The approach is organized around the
+  requirements; the evaluation opens with a requirement → RQ → evidence → limit mapping.
+- Gap → evidence: G1 (lineage through behaviour) → DR3 → `Load` capture + EME → one live
+  EME-only run; G2 (withdrawal coupled to admission, rollback, deployment) → DR1/DR4/DR5 →
+  live at end of evolution plus scenarios and bounded checks; G3 (lifecycle assurance) →
+  DR7 → proof sketch, BFS/SPIN, replay, monitor; G4 → study design; G5 → stated limitation.
+- No new measurements: all numbers still come from the generated macro block, which is
+  unchanged. Literature coding was done by one coder with AI-assisted extraction and no
+  agreement statistic; ten Scopus records could not be accessed and are listed as
+  unable to verify. Details in `PROJECT_LOG.md` (2026-11-27).
+
 ## Unfulfilled broader aspirations / remaining evidence
 
 These items are deliberately **not** represented as completed by the limited paper:
@@ -122,6 +144,10 @@ These items are deliberately **not** represented as completed by the limited pap
   controlled rehabilitation of quarantined descendants.
 - Independent human benchmark annotation, practitioner diagnosis benefit, a
   multi-harness operational study, and competitive tuned Git/embedding recovery.
+- Withdrawal **during** live evolution (refused re-admission, re-derivation and unsafe
+  rollback after a mid-run withdrawal); the protocol is specified in the TOSEM manuscript
+  (Section 5.4.5) but has not been run.
+- Independent second coding of the literature synthesis and an agreement statistic.
 - A public archival DOI and author/affiliation confirmation for submission.
 
 The benchmark's old random audit is explicitly an approach-oracle agreement check.
