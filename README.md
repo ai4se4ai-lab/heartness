@@ -9,7 +9,7 @@ admissions and rollbacks that would reactivate it.
 The repository contains an executable research prototype, a live self-evolution study
 on open-weight LLMs, a construction-labeled synthetic benchmark, an independent finite
 SPIN encoding, reproducible experiments, an HPC pipeline for four Alliance Canada
-clusters, and the TOSEM manuscript (`docs/TOSEM/main.tex`). It does not claim production
+clusters. It does not claim production
 readiness or better agent task outcomes.
 
 **Agents and new contributors:** read [AGENTS.md](AGENTS.md) first.
