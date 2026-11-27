@@ -6,7 +6,7 @@ feasibility study**, not a submission-ready claim of production effectiveness or
 self-improvement.
 
 Read the paper: [PDF](results/paper/heartness.pdf),
-[source](docs/TSE/main.tex), [verified bibliography](docs/TSE/references.bib).
+[source](docs/TOSEM/main.tex), [verified bibliography](docs/TOSEM/references.bib).
 The original template inputs are preserved in `design/input-template/`.
 
 ## Implemented approach
@@ -72,7 +72,7 @@ The full raw-to-paper mapping is `experiments/EXPERIMENT_INDEX.md`.
 
 ## Research reading and reviews
 
-`design/research_reading.md` records primary TSE/ICSE sources and how their evidence
+`design/research_reading.md` records primary journal and conference sources and how their evidence
 structures informed the evaluation. Entries from the supplied related-work list
 were verified rather than copied with potentially incorrect years. The excluded
 local manuscripts are not cited in the paper.
@@ -85,7 +85,7 @@ controller costs, capture boundaries and saved-history CLI behavior. All three
 round-two reports had **no remaining major concerns for the bounded claims** and
 recommended minor revision. Minor corrections were applied and mapped in
 `reviews/round_2/response.md`. This is automated internal review, not human peer
-review, evidence of practitioner validation, or TSE acceptance.
+review, evidence of practitioner validation, or journal acceptance.
 
 ## Reproduce
 

@@ -9,7 +9,7 @@ admissions and rollbacks that would reactivate it.
 The repository contains an executable research prototype, a live self-evolution study
 on open-weight LLMs, a construction-labeled synthetic benchmark, an independent finite
 SPIN encoding, reproducible experiments, an HPC pipeline for four Alliance Canada
-clusters, and the TSE manuscript (`docs/TSE/main.tex`). It does not claim production
+clusters, and the TOSEM manuscript (`docs/TOSEM/main.tex`). It does not claim production
 readiness or better agent task outcomes.
 
 **Agents and new contributors:** read [AGENTS.md](AGENTS.md) first.
@@ -57,7 +57,7 @@ results are deterministic for fixed seeds; timings, environment records, and
 wall-clock-budget search discovery counts are not byte-identical.
 
 The PDF is `build/paper/main.pdf`. All paper text, tables and graphics are inline in
-`docs/TSE/main.tex`; the only other paper source is `references.bib`. Original template
+`docs/TOSEM/main.tex`; the only other paper source is `references.bib`. Original template
 inputs are preserved in `design/input-template/`. The user research prompt
 (`docs/PROMPT.md`) remains unchanged.
 

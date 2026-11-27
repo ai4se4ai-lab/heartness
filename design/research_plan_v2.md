@@ -1,6 +1,6 @@
 # Research plan v2 (2026-11-06) — written before the live study is run
 
-Prompt: user-supplied TSE prompt (3 RQs, running example, TikZ overview, per-component
+Prompt: user-supplied journal prompt (3 RQs, running example, TikZ overview, per-component
 algorithms, >=3 automated review rounds). Builds on the HEARTNESS prototype and the
 selected synthetic campaign `campaign-20261106T210441873255Z` (results unchanged).
 

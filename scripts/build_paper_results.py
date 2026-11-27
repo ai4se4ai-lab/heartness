@@ -77,7 +77,7 @@ def main():
             cells.append(f"{r['detection']['positives']}/30")
         generated += mutant + " & " + " & ".join(cells) + " \\\\\n"
     generated += "}\n"
-    path = Path("docs/TSE/main.tex")
+    path = Path("docs/TOSEM/main.tex")
     paper = path.read_text()
     start = paper.index("% BEGIN MEASURED RESULTS")
     stop = paper.index("% END MEASURED RESULTS") + len("% END MEASURED RESULTS")

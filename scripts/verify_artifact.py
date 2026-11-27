@@ -14,8 +14,8 @@ def main():
     assert all(not r["mismatches"] for r in summary["correspondence"])
     for r in summary["checking"] + summary["counterexamples"] + summary["scale"]:
         assert Path(r["raw"]).exists()
-    paper = Path("docs/TSE/main.tex").read_text()
-    bibliography = Path("docs/TSE/references.bib").read_text()
+    paper = Path("docs/TOSEM/main.tex").read_text()
+    bibliography = Path("docs/TOSEM/references.bib").read_text()
     keys = set(re.findall(r"@\w+\{([^,]+)", bibliography))
     used = {key for group in re.findall(r"\\cite\{([^}]+)\}", paper) for key in group.split(",")}
     assert used <= keys, used-keys

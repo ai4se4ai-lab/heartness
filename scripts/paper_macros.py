@@ -1,4 +1,4 @@
-"""Generate every measured number in docs/TSE/main.tex from processed result files.
+"""Generate every measured number in docs/TOSEM/main.tex from processed result files.
 
 Writes the block between '%% BEGIN GENERATED MACROS' and '%% END GENERATED MACROS' and
 records, for each macro, the file it was read from (results/processed/paper_macro_index.json).
@@ -11,7 +11,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-PAPER = Path("docs/TSE/main.tex")
+PAPER = Path("docs/TOSEM/main.tex")
 SYN = Path("results/processed/summary.json")
 # Reported live study (Fir, H100): E = HumanEval+ x ExpeL-style, C = HumanEval+ x curate.
 LIVE = {"E": Path("results/processed/live/live-fir"),
@@ -105,6 +105,17 @@ def synthetic() -> str:
         rows += f"{mutant} & " + " & ".join(f"{search[(mutant, m)]}/30" for m in
                                             ("random", "hypothesis", "bfs")) + " \\\\\n"
     table = "\\newcommand{\\SearchRows}{\n" + rows + "}\n"
+    SPELL = {"P2": "Ptwo", "P3": "Pthree", "P4": "Pfour", "P8": "Peight", "P9": "Pnine"}
+    for mutant in ("reference", "P2", "P3", "P4", "P8", "P9"):  # per-cell values for prose
+        for m, w in (("random", "Random"), ("hypothesis", "Hyp"), ("bfs", "Bfs")):
+            add(f"Search{w}{SPELL.get(mutant, mutant.capitalize())}", search[(mutant, m)], src)
+    scale = {(r["topology"], r["n"]): r for r in s["scale"] if r["depth"] == 10}
+    chain_max = max(n for t, n in scale if t == "chain")
+    add("ScaleChainMaxN", chain_max, src)
+    add("ScaleChainMaxStates", f"{scale[('chain', chain_max)]['states']:,}".replace(",", "{,}"), src)
+    capped = [n for t, n in scale if t == "independent" and not scale[(t, n)]["complete"]]
+    add("ScaleIndepCapN", min(capped) if capped else "--", src)
+    add("ScaleIndepTwoStates", f"{scale[('independent', 2)]['states']:,}".replace(",", "{,}"), src)
     rows = ""
     for r in sorted(checking, key=lambda r: (r["mutant"] or "", r["topology"])):
         verdict = "safe in bound" if r["safe"] else f"violation ({r['length']} ops)"
@@ -256,15 +267,27 @@ def live(tag: str) -> str:
     # per-generator breakdown (no-remedy rows carry the run-level facts)
     models = sorted({r["model"] for r in none})
     mt = f"\\newcommand{{\\{p}ModelRows}}{{\n"
+
+    def per(remedy: str, m: str, key: str) -> float:
+        vals = [float(r[key]) for r in rows
+                if r["remedy"] == remedy and r["model"] == m and r[key] != ""]
+        return mean(vals) if vals else float("nan")
+
     for m in models:
         rs = [r for r in none if r["model"] == m]
-        hs = [r for r in rows if r["remedy"] == "H" and r["model"] == m]
         mt += (f"{SHORT.get(m, m)} & {len(rs)} & {sum(r['root_label'] == 'c' for r in rs)} & "
                f"{sum(int(r['contaminated']) > 0 for r in rs)} & "
                f"{sum(int(r['contaminated']) for r in rs)} & "
                f"{mean(int(r['artifacts']) for r in rs):.1f} & "
-               f"{mean(float(r['suspended']) for r in hs):.1f} & "
-               f"{mean(float(r['clean_pass']) for r in rs if r['clean_pass']):.2f} \\\\\n")
+               f"{per('T_since_fault', m, 'suspended'):.1f} & "
+               f"{per('H', m, 'suspended'):.1f} & "
+               f"{per('R1_delete_root', m, 'residual'):.1f} & "
+               f"{per('H', m, 'residual'):.1f} & "
+               f"{per('none', m, 'signature'):.2f} & "
+               f"{per('H', m, 'signature'):.2f} & "
+               f"{mean(float(r['clean_pass']) for r in rs if r['clean_pass']):.2f} & "
+               f"{per('none', m, 'pass'):.2f} & "
+               f"{per('H', m, 'pass'):.2f} \\\\\n")
     mt += "}\n"
     per_fault = {f: [r for r in none if r["fault"] == f] for f in ("F1", "F2", "F3")}
     for f, rs in per_fault.items():
@@ -409,6 +432,54 @@ def live_design() -> None:
     add("PilotDevRuns", len(list(PILOT.glob("*/*/seed-10[01]/record.json"))), str(PILOT))
 
 
+def cross_agent() -> None:
+    """Heatmap cells ('col/row/value', value 'nan' if empty) for the cross-agent figure.
+
+    XagTimeline: percent of propagated runs whose task-t context loaded contaminated (oracle) or
+    exposed (in the closure of the roots) state; rows ExpeL, curation, late x (cont., exposed).
+    XagKind: recall of each remedy per artifact kind. XagSpared: 1 - |H| / |T| per generator, fault.
+    """
+    xa = {t: json.loads((LIVE[t] / "live_summary.json").read_text()).get("cross_agent")
+          for t in ("E", "C", "L") if (LIVE[t] / "live_summary.json").exists()}
+    if not all(xa.get(t) for t in ("E", "C", "L")):
+        return
+    src = "results/processed/live/live-fir*/live_summary.json (cross_agent)"
+
+    def share(cell: list[int] | None) -> str:
+        return f"{cell[0] / cell[1]:.2f}" if cell and cell[1] else "nan"
+
+    cells = []
+    for r, (tag, key) in enumerate((t, k) for t in ("E", "C", "L") for k in (0, 1)):
+        for t, cell in xa[tag]["timeline"].items():
+            cells.append(f"{int(t) - 1}/{r}/{round(100 * cell[key] / cell[2]) if cell[2] else 'nan'}")
+    add("XagTimeline", ",".join(cells), src)
+    kinds = (("E", "insight"), ("C", "memory"), ("C", "skill"), ("C", "profile"),
+             ("L", "skill"), ("L", "profile"))
+    remedies = ("R1_delete_root", "R2_tfidf", "R3_embed", "R4_judge", "HS_judge", "HS_embed", "H")
+    cells, cols = [], []
+    for c, (tag, kind) in enumerate(kinds):
+        n = xa[tag]["recall_by_kind"]["H"].get(kind, [0, 0])[1]
+        cols.append(f"{c}/{{{kind}\\\\[-2pt]$n{{=}}{n}$}}")
+        for r, rem in enumerate(remedies):
+            cells.append(f"{c}/{r}/{share(xa[tag]['recall_by_kind'].get(rem, {}).get(kind))}")
+    add("XagKind", ",".join(cells), src)
+    add("XagKindCols", ",".join(cols), src)
+    order = ("none", "R1_delete_root", "H_local", "R3_embed", "R4_judge", "HS_judge", "H")
+    cells = []
+    for r, remedy in enumerate(order):
+        for c, (tag, agent) in enumerate((t, a) for t in ("E", "C", "L") for a in ("D1", "D2")):
+            cells.append(f"{c}/{r}/{share(xa[tag]['heldout'].get(remedy, {}).get(agent))}")
+    add("XagHeld", ",".join(cells), src)
+    models = sorted(xa["C"]["h_over_t"])
+    cells = []
+    for r, model in enumerate(models):
+        for c, (tag, fault) in enumerate((t, f) for t in ("C", "L") for f in ("F1", "F2", "F3")):
+            v = xa[tag]["h_over_t"].get(model, {}).get(fault)
+            cells.append(f"{c}/{r}/{'nan' if v is None else f'{1 - v:.2f}'}")
+    add("XagSpared", ",".join(cells), src)
+    add("XagRatioRows", ",".join(f"{r}/{m}" for r, m in enumerate(models)), src)
+
+
 def main() -> None:
     validation()
     live_design()
@@ -420,6 +491,7 @@ def main() -> None:
             "results/processed/live/live-fir*/live_summary.json")
         add("LiveRootAdoptedAll", sum(x["root_adopted"] for x in summ),
             "results/processed/live/live-fir*/live_summary.json")
+    cross_agent()
     late = LIVE["L"] / "live_summary.json"
     if late.exists():
         r = json.loads(late.read_text())["remedies"]

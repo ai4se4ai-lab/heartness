@@ -46,7 +46,7 @@ results:
 	$(PYTHON) scripts/build_paper_results.py
 
 paper:
-	cd docs/TSE && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../../build/paper main.tex
+	cd docs/TOSEM && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../../build/paper main.tex
 
 all: validate mutation experiments realistic live live-llama live-supplement live-results results macros paper
 

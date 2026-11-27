@@ -2,7 +2,7 @@
 
 Heartness = traceable state evolution and **withdrawal** for self-evolving AI harnesses.
 Python prototype + live LLM study on Alliance Canada HPC clusters + synthetic benchmark +
-SPIN model + the TSE manuscript. Human-facing docs: `README.md`. Chronology of decisions
+SPIN model + the TOSEM manuscript. Human-facing docs: `README.md`. Chronology of decisions
 and failures: `PROJECT_LOG.md` (read the tail before changing anything about results).
 
 ## 60-second orientation
@@ -18,7 +18,7 @@ and failures: `PROJECT_LOG.md` (read the tail before changing anything about res
 | `hpc/multi/` | Drive four clusters from the workstation (`connect.sh`, `sync.sh`, `stage.sh`, `submit.sh`, `fetch.sh`, `status.py`, `clusters.tsv`, `runs.tsv` ledger) |
 | `results/raw/` | **Immutable** raw campaigns and LLM caches. Never edit or delete. `results/raw/hpc/<cluster>/<RUN_ID>/` = fetched cluster runs; `live-fir*` are symlinks into them |
 | `results/processed/` | Derived tables/summaries, regenerable |
-| `docs/TSE/main.tex` | The paper. Single inline source + `references.bib` |
+| `docs/TOSEM/main.tex` | The paper. Single inline source + `references.bib` |
 | `scripts/paper_macros.py` | Generates the `BEGIN/END GENERATED MACROS` block in `main.tex` from processed results |
 | `design/`, `reviews/`, `FINAL_REPORT.md` | Rationale, automated review rounds, completion status |
 

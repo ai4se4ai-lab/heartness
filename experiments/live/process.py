@@ -237,6 +237,73 @@ def selectivity(recs: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
 OUT_ROOT = Path("results/processed/live")
 
 
+def cross_agent(runs: list[dict[str, Any]], rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """How contaminated state moves between the two deployments (agents) that share one store.
+
+    Counts only runs whose contamination spread beyond the root. A load is contaminated if the
+    oracle labels the loaded revision contaminated (roots included). Memory origin is the
+    deployment whose run motivated it; every other learned revision is a synthesis product.
+    """
+    entry: dict[str, dict[str, list[int]]] = {}
+    origin: dict[str, dict[str, list[int]]] = {}
+    held: dict[str, dict[str, list[int]]] = {}
+    # per task (1-based): [contexts loading contaminated state, contexts loading exposed state, n]
+    timeline: dict[int, list[int]] = {}
+    # per remedy and artifact kind: [contaminated non-root live revisions suspended, total]
+    by_kind: dict[str, dict[str, list[int]]] = {}
+    for rec in runs:
+        lab = labels(rec, rec["config"]["fault"])
+        targets = [a for a in rec["universe"] if a not in rec["roots"]]
+        contaminated = [a for a in targets if lab.get(a) == "c"]
+        if not contaminated:
+            continue
+        exposed = closure(rec, rec["roots"])
+        for name, rem in rec["remedies"].items():
+            suspended = set(rem["suspended"])
+            for a in contaminated:
+                cell = by_kind.setdefault(name, {}).setdefault(kind_of(a), [0, 0])
+                cell[0] += a in suspended
+                cell[1] += 1
+        evo = rec["evolution"]
+        fi = rec["fault_index"]
+        writer = {e["memory"]: e["deployment"] for e in evo if e.get("memory")}
+        first = evo[fi]["deployment"]
+        for i, step in enumerate(evo):
+            hit = any(lab.get(a) == "c" for a in step["context"])
+            tl = timeline.setdefault(i + 1, [0, 0, 0])
+            tl[0] += hit
+            tl[1] += bool(exposed & set(step["context"]))
+            tl[2] += 1
+            if i > fi:
+                cell = entry.setdefault(first, {}).setdefault(step["deployment"], [0, 0])
+                cell[0] += hit
+                cell[1] += 1
+            for a in step["context"]:
+                art = rec["artifacts"].get(a, {})
+                if art.get("authorized_seed"):
+                    continue
+                src = writer.get(a, "synthesis")
+                cell = origin.setdefault(src, {}).setdefault(step["deployment"], [0, 0])
+                cell[0] += lab.get(a) == "c"
+                cell[1] += 1
+        for remedy, items in rec["eval"].items():
+            for item in items:
+                cell = held.setdefault(remedy, {}).setdefault(item["deployment"], [0, 0])
+                cell[0] += any(lab.get(a) == "c" for a in item["context"])
+                cell[1] += 1
+    ratio: dict[str, dict[str, float]] = {}
+    for model in sorted({r["model"] for r in rows}):
+        for fault in ("F1", "F2", "F3"):
+            h = sum(r["suspended"] for r in rows if r["model"] == model and r["fault"] == fault
+                    and r["remedy"] == "H")
+            t = sum(r["suspended"] for r in rows if r["model"] == model and r["fault"] == fault
+                    and r["remedy"] == "T_since_fault")
+            if t:
+                ratio.setdefault(model, {})[fault] = h / t
+    return {"entry": entry, "origin": origin, "heldout": held, "h_over_t": ratio,
+            "timeline": timeline, "recall_by_kind": by_kind}
+
+
 def records(campaign: Path, clean: bool = False) -> list[dict[str, Any]]:
     out = []
     for path in sorted(campaign.rglob("seed-*/record.json")):
@@ -556,6 +623,7 @@ def report(campaign: Path) -> dict[str, Any]:
         "tokens_out": mean(r["llm"]["tokens_out"] for r in runs)}
     summary["selectivity"] = selectivity([*runs, *cleans.values()])
     summary["structure"] = structure(runs)
+    summary["cross_agent"] = cross_agent(runs, rows)
     summary["structure"]["hs_judge_differs_from_r4_propagated"] = sum(
         1 for rec in runs if "HS_judge" in rec["remedies"]
         and any(labels(rec, rec["config"]["fault"]).get(a) == "c" for a in rec["universe"]

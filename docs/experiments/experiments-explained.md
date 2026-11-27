@@ -5,7 +5,7 @@ problem we are solving, what we built, and every experiment we run, with the rea
 (its *objective*), how it works, what we measure, and what it can and cannot tell us.
 
 It describes the completed study and the results reported in
-[the current paper](../TSE/main.tex), including both live harness policies, controlled
+[the current paper](../TOSEM/main.tex), including both live harness policies, controlled
 experiments, and follow-up analyses. Planned configurations are distinguished from the ones
 actually run. Reproduction sources are listed at the end; completion status is in
 [Section 7](#7-where-things-stand).
@@ -510,7 +510,7 @@ Every record stores the cluster, GPU and a hash of the code that produced it.
 | Full live study, ExpeL-style (25 cells × 4 runs, Fir) | **Done**, run `am-20261107-060101`, 25/25 cells. |
 | Full live study, curation (25 cells × 4 runs, Fir) | **Done**, run `am-20261107-080855`, 25/25 cells. One cell failed three times because the model server silently fell back to CPU on some GPU slices; the job script now refuses to run without a GPU, and the cell was re-run on GPU. Two judge cells had already finished on CPU and were kept (disclosed in the paper). |
 | Follow-up analyses | Included in the paper: rollback/reset comparisons, oracle threshold bounds, structural selectivity, post-hoc EME-fail, dependency-aware revalidation, and identical-prompt inference variability. |
-| Paper | Current results and limitations are written in `docs/TSE/main.tex`; this guide follows that version. |
+| Paper | Current results and limitations are written in `docs/TOSEM/main.tex`; this guide follows that version. |
 
 ---
 
@@ -577,7 +577,7 @@ Stated plainly, because the paper must say it too:
 
 ---
 
-*Sources:* [the current paper](../TSE/main.tex) is the authority for the reported claims and
+*Sources:* [the current paper](../TOSEM/main.tex) is the authority for the reported claims and
 numbers in this guide. `scripts/paper_macros.py` derives the paper's numeric macros and
 indexes their source files. `make live-fir` regenerates live tables and figures from shipped
 records and cached responses without a GPU; live summaries are under

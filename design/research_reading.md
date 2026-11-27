@@ -3,12 +3,12 @@
 Reading date: 2026-11-06. Sources are primary author copies, publisher/conference
 records or standards. The supplied bibliography mixes preprint and proceedings
 years (notably TraceFL and BOMs Away); it was not copied into the paper verbatim.
-The local source survey is treated as a technical report, not a TSE publication.
+The local source survey is treated as a technical report, not a journal publication.
 
 | Published work read | What supports its argument | Consequence for Heartness |
 |---|---|---|
-| Burgueño et al., *Static Fault Localization in Model Transformations*, TSE 2015, DOI 10.1109/TSE.2014.2375201; [author manuscript](https://javiertroyauma.github.io/publications/TSE2015_prePrint.pdf), especially §§3–5 | distinguishes alignment correctness, missing alignments, and diagnostic usefulness; mutation-based evaluation | test the graph, guard behavior and diagnostic witness separately; record surviving faults and oracle limits |
-| Ghassabani et al., *Inductive Validity Cores*, TSE 47(2), 279–299, 2021, DOI 10.1109/TSE.2019.2891709; [institutional publication record](https://experts.umn.edu/en/publications/inductive-validity-cores/) | explicitly separates soundness, minimality and computation cost | shortest BFS witnesses need replay and a shorter-depth negative check; scope reductions must not silently imply global safety |
+| Burgueño et al., *Static Fault Localization in Model Transformations*, IEEE Trans. Softw. Eng. 2015, DOI 10.1109/TSE.2014.2375201; [author manuscript](https://javiertroyauma.github.io/publications/TSE2015_prePrint.pdf), especially §§3–5 | distinguishes alignment correctness, missing alignments, and diagnostic usefulness; mutation-based evaluation | test the graph, guard behavior and diagnostic witness separately; record surviving faults and oracle limits |
+| Ghassabani et al., *Inductive Validity Cores*, IEEE Trans. Softw. Eng. 47(2), 279–299, 2021, DOI 10.1109/TSE.2019.2891709; [institutional publication record](https://experts.umn.edu/en/publications/inductive-validity-cores/) | explicitly separates soundness, minimality and computation cost | shortest BFS witnesses need replay and a shorter-depth negative check; scope reductions must not silently imply global safety |
 | Gill et al., *TraceFL*, ICSE 2025; [paper](https://arxiv.org/html/2312.13632v4), evaluation and threats | attribution mechanism is evaluated across tasks/models and perturbed conditions, with scale measured separately | query accuracy, incomplete capture, lexical change, state-space cost and model correspondence need distinct campaigns; exposure is weaker than behavioral attribution |
 | Stalnaker et al., *BOMs Away!*, ICSE 2024, DOI 10.1145/3597503.3623347; [author manuscript](https://www.twstalnaker.com/resources/icse24.pdf), methods, discussion and threats | evidence comes from stakeholder study, with sampling and external-validity limits | practical relevance cannot be established with synthetic graphs alone; artifact replay is a feasibility check, not practitioner validation |
 
