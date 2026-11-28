@@ -36,7 +36,12 @@ def test_example_withdraw_rollback():
     assert not violations(engine, before)
     assert engine.state.effects == before.effects
     assert len(engine.rollback_plan(0)["external_effects_not_reversed"]) == 1
-    assert not engine.rollback_plan(5)["admissible"]
+    unsafe = engine.rollback_plan(5)
+    assert not unsafe["admissible"]
+    good = unsafe["last_good"]
+    assert good < 5
+    assert engine.rollback_plan(good)["admissible"]
+    assert all(not engine.rollback_plan(v)["admissible"] for v in range(good + 1, 6))
     attempt(engine, Event("Rollback", {"version": 5}))
     engine.apply(Event("Rollback", {"version": 0}))
     assert not engine.state.active

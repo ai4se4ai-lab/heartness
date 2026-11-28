@@ -238,7 +238,14 @@ class Engine:
         target = set(self.state.versions[version].active)
         return {"target": version, "active": sorted(target),
                 "admissible": self._safe(target) and self._consistent(target),
+                "last_good": self.last_good_before(version),
                 "external_effects_not_reversed": [asdict(e) for e in self.state.effects]}
+
+    def last_good_before(self, version: int) -> int:
+        """LastGood(v): the most recent admissible snapshot no later than v. Snapshot 0 is the
+        empty seed state, which is always admissible."""
+        return next((c.id for c in reversed(self.state.versions[:version + 1])
+                     if self._safe(set(c.active)) and self._consistent(set(c.active))), 0)
 
     def last_good_version(self, root: str) -> int | None:
         affected = self.graph.closure([root], dependencies=True)
