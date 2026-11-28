@@ -72,7 +72,7 @@ Integrity of the shipped files: `sha256sum -c MANIFEST.sha256`.
 | Paper | Implementation |
 |---|---|
 | Harness, step, safety (Defs. 2.1–2.3, Sec. 2) | `model.State`, `engine.Engine.apply`, `properties.violations` |
-| Running example (Sec. 2.2) and end-to-end example (Sec. 4.10, Table 5) | `simulator.example()`; `examples/recovery.py` walks through withdrawal, a rejected rollback and a redeploy |
+| Running example (Sec. 2.2) and end-to-end example (Sec. 4.10, Table 4) | `simulator.example()`; `examples/recovery.py` walks through withdrawal, a rejected rollback and a redeploy |
 | Revision, immutable identity (Def. 4.1) | `model.Artifact` (frozen dataclass); `model.digest` / `Artifact.hash` give canonical SHA-256 identities |
 | Exposure: source, dependency and experience-mediated edges (Def. 4.2) | `Artifact.sources`, `Artifact.dependencies`, `Artifact.experiences`; the graph is built in `graph.Graph` |
 | Exposure closure Cl(F) (Def. 4.3) | `graph.Graph.closure(sources, dependencies=...)`, plus `descendants`, `origins`, `impact` |
@@ -96,7 +96,7 @@ Integrity of the shipped files: `sha256sum -c MANIFEST.sha256`.
 
 Each guard can be disabled individually through `Engine.disabled` (a set of property identifiers, plus `EME` for experience-mediated edges). The mutants of `scripts/mutation.py`, the guard challenges of E-G and the live ablations are all built this way.
 
-### 4.3 Lifecycle properties P1–P10 (Sec. 4.2, Table 4)
+### 4.3 Lifecycle properties P1–P10 (Sec. 4.2)
 
 The guard that enforces each property calls `Engine.require(condition, message, property_id)`, and `properties.violations` audits a state for all of them.
 
@@ -151,7 +151,7 @@ The guard that enforces each property calls `Engine.require(condition, message, 
 | **E-M** model checking and witness replay | RQ2, Sec. 5.4.1 | `E05_model_checking`, `E06_counterexamples` | `checker.py` via `experiments/run.py` | `summary.json` (`checking`, `counterexamples`), `checking.csv` | RQ2 text and answer box |
 | **E-C** model–code correspondence | RQ2, Sec. 5.4.1 | `E15_correspondence` | `experiments/correspondence.py` | `summary.json` (`correspondence`) | RQ2 text |
 | **E-S** exhaustive vs. sampled search | RQ2, Sec. 5.4.2 | `E11_search` | `experiments/run.py` (`search_fault`) | `summary.json` (`search`) | Sec. 5.4.2 |
-| **E-W** withdrawal, rollback and redeploy across deployments | RQ2, Sec. 5.4.3 | `E07_remediation`, `E16_recovery` | `experiments/run.py` | `summary.json` (`remediation`) | Table 10 |
+| **E-W** withdrawal, rollback and redeploy across deployments | RQ2, Sec. 5.4.3 | `E07_remediation`, `E16_recovery` | `experiments/run.py` | `summary.json` (`remediation`) | Table 9 |
 | Mutation and coverage | RQ2, Sec. 5.1 | – | `scripts/mutation.py`, `scripts/check_coverage.py` | `results/validation/mutation*.json`, `coverage.json`, `tests.json` | Sec. 5.1, RQ2 |
 | **E-O** live overhead | RQ3, Sec. 5.5 | timings inside every live `record.json` (`timing`, engine seconds) | `experiments/live/process.py` | `live_summary.json` | RQ3 text and answer box |
 | **E-T** controller scaling | RQ3, Sec. 5.5 | `E08_graph_scale`, `E08_state_scale`, `E13_runtime_cost` | `experiments/run.py`, `experiments/runtime_cost.py` | `summary.json` (`scale`, `runtime_cost`), `state_scale.csv`, `runtime_cost.csv` | RQ3 text |
@@ -217,7 +217,7 @@ The live study ran on one Slurm cluster of the Digital Research Alliance of Cana
 - **Late-fault slice.** It was added after analysing the main slices. Its three generators were chosen among those with the highest adoption in the main curation slice.
 - **Content oracle.** Contamination labels come from two LLM judges, not from human annotation. Disagreements are treated as clean in the main analysis and as contaminated in a sensitivity analysis.
 - **Post-hoc variants.** T, A, H_faulty and H_EME-fail are computed from the recorded final state and are reported descriptively.
-- **No mid-evolution withdrawal.** All remedies are applied after the last evolution task. Enforcement after withdrawal is shown by unit tests, scenarios and bounded checks (Table 10), not by live evolution.
+- **No mid-evolution withdrawal.** All remedies are applied after the last evolution task. Enforcement after withdrawal is shown by unit tests, scenarios and bounded checks (Table 9), not by live evolution.
 - **Superseded files.** `supplement_v1.json` files in some run directories are an earlier version of the supplement and are not read by the analysis.
 - **Recorded metadata.** In the copies of `environment.json` and the source snapshot of the synthetic campaign, the manuscript directory recorded at the time is renamed to `docs/paper/`. No measured value is affected.
 
