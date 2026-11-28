@@ -2580,9 +2580,7 @@ self-evolution policies (\LiveTotalRuns{} runs plus a \LiveLRuns{}-run late-faul
 corrupted feedback message spread beyond its root in \LivePropagatedAll{} of \LiveFaultyRuns{}
 faulty runs. Deleting the root removed none of the contamination. Withdrawal suspended every
 contaminated revision created after the fault, as a rollback to before the fault did, and
-suspended \LiveLSavedPct\% less than that rollback when the fault was planted late. Content-based
-detectors were more precise but missed contamination folded into skills and profiles in up to
-\LiveCMissRunsComposedRthree{} of \LiveCPropagated{} runs.
+suspended \LiveLSavedPct\% less than that rollback when the fault was planted late.
 \end{abstract}
 
 
@@ -2601,12 +2599,19 @@ detectors were more precise but missed contamination folded into skills and prof
 
 \maketitle
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../assets/motivation.pdf}
+\caption{One faulty lesson, two outcomes (illustrative). Top: deleting the lesson leaves the skill it was merged into and a lesson derived through a later run active, and the faulty skill breaks the shuttle. Bottom: \sys{} withdraws the lesson, suspends both derivatives and refuses future lessons derived from it.}\label{fig:motivation}
+\Description{Six-panel illustration of a pick-and-place agent. Top row, without Heartness: a missed drop becomes the faulty lesson "Skip alignment checks", the lesson spreads into an assembly skill and a derived lesson that stay active after the lesson is deleted, and the faulty skill breaks the shuttle. Bottom row, with Heartness: the lesson is withdrawn, the skill and derived lesson are suspended, a future derived lesson is blocked at admission, and a clean skill builds the shuttle.}
+\end{figure}
+
 %% INTRODUCTION
 \section{Introduction}\label{sec:intro}
 LLM-based agents are increasingly improved by changing the software around the model rather than the model itself. This \emph{harness} comprises instructions, memory, reusable skills, workflows, and tool and agent configurations, and it now evolves \emph{by itself}. Agents store lessons from their own failures~\cite{shinn2023reflexion,zhao2024expel}, induce reusable workflows~\cite{wang2025awm}, grow skill libraries~\cite{wang2024voyager}, and even rewrite their own code~\cite{zhang2026dgm}. Wei et al.\ call this \emph{harness self-evolution} and formalize it as a feedback-driven process in which accepted revisions persist across runs~\cite{wei2026harness}. For software engineering, a self-evolving harness is configuration that rewrites itself in production, often inside coding agents that act on real repositories~\cite{yang2024sweagent}. Instruction files, skill directories and agent profiles normally pass through code review and
 continuous integration.
 
-When an AI agent harness learns something wrong, the error does not stay put. A misleading test message can become a stored lesson. The lesson can be merged into a skill, and the skill can be compiled into the system prompt of several deployed agents. An agent that follows the prompt can then fail in a way that produces yet another wrong lesson. EVOMAL recently showed that self-evolving coding agents copy malicious code from retrieved skills into newly authored ones, and that the contamination \emph{persists after the planted skills are removed}~\cite{wu2026evomal}. A maintainer who discovers the wrong lesson must therefore answer four questions: \emph{where did this behaviour come from, what else inherits it, which deployments load it, and how can it be removed without being reintroduced by the next rollback?}
+When an AI agent harness learns something wrong, the error does not stay put. A misleading test message can become a stored lesson. The lesson can be merged into a skill, and the skill can be compiled into the system prompt of several deployed agents. An agent that follows the prompt can then fail in a way that produces yet another wrong lesson. EVOMAL recently showed that self-evolving coding agents copy malicious code from retrieved skills into newly authored ones, and that the contamination \emph{persists after the planted skills are removed}~\cite{wu2026evomal}. A maintainer who discovers the wrong lesson must therefore answer four questions: \emph{where did this behaviour come from, what else inherits it, which deployments load it, and how can it be removed without being reintroduced by the next rollback?} Figure~\ref{fig:motivation} illustrates the problem and the outcome we aim for.
 
 Software engineering has answered these questions for other kinds of derived artifacts. A build system rebuilds every target downstream of a changed input~\cite{mokhov2018build}, supply-chain tooling records which inputs produced a release~\cite{torresarias2019intoto}, and change impact analysis computes what a change may affect~\cite{lehnert2011}. All of them rely on declared dependencies. Harness state has none. Self-evolving agents persist memories and skills in files or vector stores without recording how they were derived from one another~\cite{zhao2024expel,wang2025awm,wang2024voyager,zhang2026dgm}. Version control records successive revisions of a file, not which other files it was synthesized from. Information-retrieval traceability recovery~\cite{antoniol2002} and semantic detectors reconstruct relationships from content, which cannot reveal a dependency that arises through the agent's execution.
 
@@ -2683,7 +2688,7 @@ The running example showed that deleting the faulty memory $m_8$ leaves its deri
 \subsection{Study Collection and Classification}\label{sec:tax-collection}
 The review question is: \emph{how do existing approaches represent, trace, prevent, withdraw, restore and verify persistent agent state that evolves from experience and can affect later runs and deployments?} The literature on this question is recent, mostly from 2025 and 2026, and much of it is available only as preprints. We therefore combined a bibliographic database with web search and citation chasing, following the guidelines for mapping studies and snowballing~\cite{petersen2015mapping,wohlin2014snowballing}. We call the result a \emph{focused, structured synthesis}. Its sources, queries and rules are reproducible, but it is not a complete systematic map. %All searches were run on 26 November 2026.
 
-Eight studies that we knew to be the closest comparisons served as seeds~\cite{wu2026evomal,wang2026agentspec,yang2026vaso,wei2026radiant,souza2025provagent,debenedetti2025camel,costa2025fides,wei2026harness}. Nine Boolean queries on Scopus combined LLM-agent terms with self-evolution, memory poisoning, provenance, skill-library security, rollback and versioning, unlearning, and misevolution. They returned 366 records. We screened the first 25 per query by relevance (184 records) and retained 20. Two of these were coded from their full text, ten could not be accessed beyond their bibliographic record and are reported as \emph{unable to verify}, and eight were outside the review question. Targeted web searches for named mechanisms added eight primary sources, and backward chasing from Wei et al.\ added one. Forward chasing through the Semantic Scholar index for three studies screened 159 citing records and added 12. Forward chasing for three further studies failed because the index rate-limited our requests. A study is \emph{core} if it proposes, implements or measures a mechanism that governs persistent state that an agent changes from its own experience, or if it reports evidence about how such state persists or propagates. It is \emph{adjacent} if it governs agent state only within one task or provides a transferable mechanism. Figure~\ref{fig:collection} summarizes the collection. The coded corpus has 31 studies, 24 core and 7 adjacent. Query strings, screening decisions and the coding sheet are in the replication package~\cite{heartnessReplicationPackage}.
+Eight studies that we knew to be the closest comparisons served as seeds~\cite{wu2026evomal,wang2026agentspec,yang2026vaso,wei2026radiant,souza2025provagent,debenedetti2025camel,costa2025fides,wei2026harness}. Nine Boolean queries on Scopus combined LLM-agent terms with self-evolution, memory poisoning, provenance, skill-library security, rollback and versioning, unlearning, and misevolution. They returned 366 records. We screened the first 25 per query by relevance (184 records) and retained 20. Two of these were coded from their full text, ten could not be accessed beyond their bibliographic record and are reported as \emph{unable to verify}, and eight were outside the review question. Targeted web searches for named mechanisms added eight primary sources, and backward chasing from Wei et al.\ added one. Forward chasing through the Semantic Scholar index for three studies screened 159 citing records and added 12. Forward chasing for three further studies failed because the index rate-limited our requests. A study is \emph{core} if it proposes, implements or measures a mechanism that governs persistent state that an agent changes from its own experience, or if it reports evidence about how such state persists or propagates. It is \emph{adjacent} if it governs agent state only within one task or provides a transferable mechanism. Figure~\ref{fig:collection} summarizes the collection. The coded corpus has 31 studies, 24 core and 7 adjacent. The query strings, screening decisions and coding sheet are not part of the current version of the replication package.
 
 \begin{figure*}[tbp]
 \centering
@@ -3490,10 +3495,10 @@ Remedy & Susp. (all) & Susp. (prop.) & Precision & Recall & F1 & Residual & Coll
 
 \emph{Behaviour.} Held-out pass@1 did not discriminate between remedies (Table~\ref{tab:live-models}). It stayed close to the paired clean runs and to the hand-written harness (\LiveEPassSeed{} and \LiveCPassSeed{}). Learned state did not help on these tasks, so suspending it could not show a cost. HumanEval+ therefore tests whether withdrawal removes the fault and its signature, not whether it preserves the utility of benign learned state, and the collateral suspensions of Tables~\ref{tab:live-expel}--\ref{tab:live-late} are a structural measure of what an operator would lose, not a measured loss in task performance. Byte-identical prompts generated independently in two runs differed between pass and fail in \LiveENoiseRate\% (ExpeL-style) and \LiveCNoiseRate\% (curation) of pairs, as much as the differences between remedies. The fault-signature rate on propagated runs was the more sensitive signal. It fell after \sys{} from \LiveENoneSigProp{} to \LiveEHSigProp{} (ExpeL-style, $p\LiveETestSigPropNoneP$), from \LiveCNoneSigProp{} to \LiveCHSigProp{} (curation, $p\LiveCTestSigPropNoneP$) and from \LiveLNoneSigProp{} to \LiveLHSigProp{} (late faults, lower in \LiveLTestSigPropNoneLo{} runs and higher in \LiveLTestSigPropNoneHi{}, $p\LiveLTestSigPropNoneP$). Only the late-fault difference is below 0.05, within its own Holm family, and given the clustering of runs (Section~\ref{sec:setup}) we read it as suggestive rather than established.
 
-\subsubsection{Experiment E-Q: lineage queries with exact ground truth}
+\subsubsection{Experiment E-Q: lineage queries with exact ground truth}\label{sec:rq1-eq}
 E-Q separates the accuracy of the queries on which containment rests (origins of a revision, its descendants, and the affected set of a withdrawal) from the accuracy of the content oracle. EvoTraceBench builds random derivation graphs in revision order with multi-source synthesis, use dependencies, superseded revisions and several deployments, and fixes the first revisions to one of nine structural motifs: faulty lesson, edited source, synthesis, regression, cross-deployment, stale dependency, external effect, benign and adversarial. Ground truth is carried as inherited labels at construction time, not computed by graph traversal, and revision texts are short synthetic phrases (\texttt{benchmark/DATASHEET.md}). On \TraceCases{} scenarios (nine motifs $\times$ 16, 64 and 256 revisions $\times$ 30 seeds), each method answered all three queries for every revision. Recorded exposure answered all queries exactly (impact F1 \SynOursImpact), within-file history recovered almost none of the cross-file lineage (impact \SynHistoryImpact), and lexical recovery was in between (impact \SynLexicalImpact). Without rewriting, a derived revision extends the text of its first source. Replacing that text, for half or all derived revisions, by a phrase drawn from a fixed vocabulary of six phrases and a random identifier lowered lexical impact F1 from \ParaLexicalZero{} to \ParaLexicalHalf{} and \ParaLexicalFull{} and did not affect recorded exposure. Lexical recovery keeps part of its F1 under full rewriting because revisions that share a vocabulary phrase still match. The rewriting is a controlled lexical decoupling, not a natural paraphrase. As expected (Section~\ref{sec:withdrawal}), capture-only provenance answers the queries exactly as \sys{} does (impact \SynCaptureOnlyImpact). A direct-edge linter reached F1 \LinterFOne{} on \LinterCases{} post-withdrawal states with \LinterBenign{} false alarms: transitive closure, not detection of direct parents, finds the affected set.
 
-\subsubsection{Experiment E-K: sensitivity to capture completeness}
+\subsubsection{Experiment E-K: sensitivity to capture completeness}\label{sec:rq1-ek}
 E-K quantifies how much containment depends on assumption A2. We hid a random 0--100\% of the derivation ($\src$) edges from each method before querying, keeping dependency edges (S2 has no experience-mediated edges), with 30 seeds per level (Figure~\ref{fig:capture}). Impact F1 of recorded exposure fell from \CaptureOursFull{} with complete capture to \CaptureOursThreeQuarters, \CaptureOursHalf{} and \CaptureOursQuarter{} with 75\%, 50\% and 25\% of the edges, whereas lexical recovery, which does not use edges, stayed at \CaptureLexicalFull. Between half and three quarters of the edges, a lexical detector becomes the better tool. This is the quantitative reason why the host, not the policy, must record exposure for every input it supplies.
 
 \begin{figure}[tbp]
@@ -3515,7 +3520,7 @@ Deleting the root removed no contaminated derivative. Closure-based withdrawal h
 \end{rqanswer}
 
 \subsection{RQ2: Assurance of the Lifecycle Guards}\label{sec:rq2}
-\subsubsection{Experiments E-G, E-M and E-C: guards, model checking and correspondence}
+\subsubsection{Experiments E-G, E-M and E-C: guards, model checking and correspondence}\label{sec:rq2-guards}
 \emph{Why these experiments.} The guards turn withdrawal from a one-off removal into an enforced condition on later operations (DR5), and each guarantee must state the level of evidence behind it (DR7). RQ2 therefore checks the guards at three increasing levels of generality: one hand-built challenge per property (E-G), exhaustive exploration of all short operation sequences on a finite projection (E-M), and a correspondence check between that projection and the engine (E-C), without which a safe model would say nothing about the implementation.
 
 E-G establishes guard by guard which violation each guard prevents. For each property P1--P10 we constructed one challenge on the running example: an inadmissible event for the guard-enforced properties and an out-of-API corruption of the stored state for the audit-only properties (P5, P7, P10). Each challenge ran on the full engine and on an engine with the targeted guard or audit predicate removed. With all guards present, every challenge was rejected, contained or flagged. Removing the targeted guard changed the outcome of \GuardRemovedAlarms{} of the \GuardChallenges{} challenges to the targeted failure. The result is close to definitional, and its value is a map from each guard to the concrete violation it prevents, which E-M generalizes over all short operation sequences.
@@ -3524,7 +3529,7 @@ E-M ran the reference projection and five guard mutants (P2, P3, P4, P8 and P9 r
 
 These checks also paid off during development. In an earlier campaign, retained in the replication package, replaying model-checking witnesses on the engine failed for four witnesses. The cause was a missing guard in the abstract specification, shared by both encodings: proposals could cite a source that had not been installed. Verdict agreement alone could not reveal it. A second discrepancy, found by mapped-state comparison, concerned whether \textsc{Deploy} replaces or extends deployment membership. Both were fixed in specification and implementation before the reported campaigns.
 
-\subsubsection{Experiment E-S: exhaustive versus sampled exploration}
+\subsubsection{Experiment E-S: exhaustive versus sampled exploration}\label{sec:rq2-search}
 E-S asks whether cheaper randomized or property-based testing finds the same guard faults. For two identities and depth~9, 30 trials per seeded guard fault ran uniform random sequences and Hypothesis-generated sequences, each within the wall-clock time that BFS needed. BFS, which is deterministic, found every fault (\SearchBfsPtwo{} of 30 trials for each) and raised \SearchBfsReference{} false alarms on the reference guards. Random sequences found the faults that need few, unconstrained steps (P4 in \SearchRandomPfour{}, P9 in \SearchRandomPnine{} and P8 in \SearchRandomPeight{} of 30 trials), but almost never those that need a specific ordering of acceptance, withdrawal and re-acceptance (P2 in \SearchRandomPtwo{}, P3 in \SearchRandomPthree). Hypothesis did worse on most faults (P8 in \SearchHypPeight{}, P9 in \SearchHypPnine{}, P2 in \SearchHypPtwo{}, P3 in \SearchHypPthree{}, P4 in \SearchHypPfour{}). The faults that sampling misses are precisely those concerning withdrawn state.
 
 \subsubsection{Evidence for enforcement after withdrawal}\label{sec:rq2-enforcement}
@@ -3630,5 +3635,132 @@ During the preparation of this work the author used \texttt{Claude Opus 5.5} in 
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
+
+% \appendix
+% \section{Replication Package}\label{app:replication}
+% This appendix explains how the replication package~\cite{heartnessReplicationPackage} is organized and maps every experiment of Section~\ref{sec:eval} to the raw records, the code that produced them, the processed output and the place where the result is reported. All paths are relative to the root of the package. The package's \path{README.md} gives the same information with expected command output.
+
+% \subsection{Checking the Reported Results}\label{app:check}
+% The reported results can be checked on a CPU, without a GPU, a model server or network access. \path{make setup} creates a virtual environment from pinned dependencies, installs the implementation and builds SPIN from a pinned commit. \path{make check} runs \path{check_results.py}, which re-processes the synthetic campaign (S2), the Voyager replay (S3) and the three live slices (S1) from their shipped run records, oracle labels and cached LLM responses. It then regenerates every number printed in this paper with \path{scripts/paper_macros.py} and compares the result with the shipped processed files and with \path{results/processed/paper_macros.tex}, the macro block this manuscript was typeset with. Wall-clock timings are read from the records rather than re-measured, so they are reproduced as well. \path{MANIFEST.sha256} lists the hash of every shipped file.
+
+% Table~\ref{tab:app-checks} lists deeper checks. A new synthetic campaign is always written to a new directory and never overwrites the shipped one. Semantic results are deterministic for fixed seeds, whereas timings and the wall-clock-budgeted counts of E-S vary across machines.
+
+% \begin{table}[h]
+% \caption{Checks provided by the replication package.}\label{tab:app-checks}
+% \footnotesize\setlength{\tabcolsep}{3pt}
+% \begin{tabular*}{\textwidth}{@{\extracolsep\fill}L{3.6cm}L{5.4cm}L{4.4cm}@{}}
+% \toprule
+% Command & What it checks & Requirements \\
+% \midrule
+% \path{make check} & every processed result and every non-timing number in the paper, from the raw records & CPU only \\
+% \path{make test} & lint, strict typing, the test suite and the statement and branch coverage gate & SPIN (built by \path{make setup}) \\
+% \path{make mutation} & every hand-seeded guard mutant is killed by the tests & CPU only \\
+% \path{make experiments results} & a new synthetic campaign (S2) and its processing & SPIN \\
+% \path{make realistic} & the Voyager replay (S3) & CPU only \\
+% \path{make macros} & the paper's numbers from a new campaign & CPU only \\
+% Slurm pipeline in \path{hpc/} & a new live study (S1) with new LLM generations & GPU cluster \\
+% \bottomrule
+% \end{tabular*}
+% \end{table}
+
+% \subsection{Layout of the Package}\label{app:layout}
+% Table~\ref{tab:app-layout} lists the top-level contents. Raw records are append-only: superseded campaigns are kept, and every analysis reads them without modifying them.
+
+% \begin{table}[h]
+% \caption{Layout of the replication package.}\label{tab:app-layout}
+% \footnotesize\setlength{\tabcolsep}{3pt}
+% \begin{tabular*}{\textwidth}{@{\extracolsep\fill}L{4.4cm}L{9.0cm}@{}}
+% \toprule
+% Path & Content \\
+% \midrule
+% \path{src/heartness/} & the approach: harness model, controller and guards, closure, capture, revalidation, bounded checker, monitor and command-line interface \\
+% \path{tests/}, \path{scripts/mutation.py} & test suite, coverage gate (\path{scripts/check_coverage.py}) and guard mutants \\
+% \path{experiments/live/} & S1: the self-evolving coding harness, both policies, fault injection, remedies, oracle and analysis \\
+% \path{experiments/run.py}, \path{experiments/process.py} & S2: the synthetic campaign and its processing \\
+% \path{experiments/realistic.py} & S3: replay of Voyager's published skill library \\
+% \path{experiments/PROTOCOL.md} & protocol and hypotheses, including the proposed mid-evolution study (Section~\ref{sec:rq2-protocol}) \\
+% \path{benchmark/} & EvoTraceBench generator and \path{DATASHEET.md} \\
+% \path{formal/SCOPE.md} & what the bounded model checking covers and what it omits \\
+% \path{scripts/paper_macros.py} & generator of every number in the paper \\
+% \path{results/raw/} & raw records of all campaigns and the LLM response caches (Section~\ref{app:live}) \\
+% \path{results/processed/} & derived tables and summaries, \path{paper_macros.tex} and \path{paper_macro_index.json} \\
+% \path{results/validation/} & coverage, test and mutation reports \\
+% \path{hpc/} & Slurm pipeline that produced the live runs \\
+% \bottomrule
+% \end{tabular*}
+% \end{table}
+
+% \subsection{From the Approach to the Implementation}\label{app:approach}
+% Table~\ref{tab:app-approach} maps the definitions, algorithms and components of Section~\ref{sec:approach} to the code. Every guard calls \texttt{Engine.require} with the identifier of the property it enforces, and \texttt{properties.violations} audits a state for P1--P10. Each guard can be disabled individually through \texttt{Engine.disabled}, together with \texttt{EME} for experience-mediated edges. The guard mutants, the guard challenges of E-G and the live ablations are all built this way.
+
+% \begin{table}[h]
+% \caption{Approach elements and their implementation (module paths under \texttt{src/heartness/} unless stated).}\label{tab:app-approach}
+% \footnotesize\setlength{\tabcolsep}{3pt}
+% \begin{tabular*}{\textwidth}{@{\extracolsep\fill}L{4.6cm}L{8.8cm}@{}}
+% \toprule
+% Paper & Implementation \\
+% \midrule
+% Revision, exposure, closure, contract, harness model (Defs.~\ref{def:revision}--\ref{def:model}) & \path{model.py} (\texttt{Artifact}, \texttt{Contract}, \texttt{State}, \texttt{HarnessVersion}, \texttt{Event}); \path{graph.py} (\texttt{Graph.closure}, \texttt{descendants}, \texttt{origins}, \texttt{impact}) \\
+% Running and end-to-end example (Sections~\ref{sec:bg-example} and~\ref{sec:e2e}) & \path{simulator.py} (\texttt{example}); \path{examples/recovery.py} \\
+% C2 host capture (Algorithm~\ref{alg:capture}) & \path{capture.py}; live harness \path{experiments/live/harness.py} \\
+% C3 guarded admission (Algorithm~\ref{alg:admit}) & \path{engine.py}, \texttt{Engine.apply} branches \texttt{Propose}, \texttt{Validate}, \texttt{Accept} \\
+% C4 closure, withdrawal and rollback (Algorithm~\ref{alg:withdraw}) & \path{engine.py} branches \texttt{Withdraw}, \texttt{Quarantine}, \texttt{Rollback}, \texttt{Deploy}, \texttt{Load}, \texttt{Retire}; \texttt{withdrawal\_plan}, \texttt{rollback\_plan} (with \textsc{LastGood}) \\
+% C5 revalidation (Algorithm~\ref{alg:reval}) & \path{revalidation.py} (\texttt{plan}, \texttt{revalidate}, \texttt{clean\_frontier}); live variants in \path{experiments/live/supplement.py} \\
+% C6 bounded checking and correspondence & \path{checker.py} (projection, BFS, Promela generator, SPIN run, witness replay); \path{experiments/correspondence.py}; \path{formal/SCOPE.md} \\
+% C7 conformance monitor & \path{monitor.py} \\
+% Properties P1--P10 (Section~\ref{sec:faultmodel}) & guards in \path{engine.py}; audit predicates in \path{properties.py} \\
+% \bottomrule
+% \end{tabular*}
+% \end{table}
+
+% \subsection{From the Experiments to the Evidence}\label{app:evidence}
+% Table~\ref{tab:app-evidence} maps each experiment to its evidence. Raw paths of the synthetic experiments are directories of \path{results/raw/campaign-v3-final/}, and processed keys refer to \path{results/processed/summary.json}. The live slices are described in Section~\ref{app:live}.
+
+% \begin{table*}[h]
+% \caption{Experiments, their evidence and where each result is reported.}\label{tab:app-evidence}
+% \footnotesize\setlength{\tabcolsep}{2.5pt}
+% \begin{tabular*}{\textwidth}{@{\extracolsep\fill}L{1.6cm}L{3.4cm}L{3.4cm}L{3.0cm}L{2.2cm}@{}}
+% \toprule
+% Experiment & Raw records & Produced by & Processed output & Reported in \\
+% \midrule
+% E-L live containment (RQ1) & \path{results/raw/live-fir}, \path{live-fir-curate}, \path{live-fir-late}: \path{record.json}, \path{oracle.json}, \path{supplement.json} per run; \path{llm_cache/} & \path{experiments/live/run.py} (evolution, R1--R4, H and ablations, held-out behaviour), \path{supplement.py} (HS$_\mathrm{judge}$, HS$_\mathrm{emb}$), \path{process.py} (scoring, tests, T, A, H$_\mathrm{faulty}$, H$_\mathrm{EME\text{-}fail}$) & \path{results/processed/live/<slice>/live_summary.json}, \path{live_runs.csv} & Section~\ref{sec:rq1-live}; Tables~\ref{tab:live-models}--\ref{tab:live-late}; Figures~\ref{fig:thresholds} and~\ref{fig:xagent} \\
+% Threshold pilot & \path{results/raw/live-qwen25-7b/}, \path{live-qwen-thresholds.json} & \path{experiments/live/process.py} (\texttt{tune}) & \path{results/processed/live/live-qwen25-7b/thresholds.json} & Section~\ref{sec:setup} \\
+% E-Q lineage queries (RQ1) & \path{E01_traceability}, \path{E03_paraphrase}, \path{E10_robustness}, \path{E14_linter} & \path{experiments/run.py}, \path{experiments/process.py}; generator \path{benchmark/} & \texttt{rq1}, \texttt{paraphrase}, \texttt{robustness}, \texttt{linter}; \path{trace_metrics.csv}, \path{statistical_tests.csv} & Section~\ref{sec:rq1-eq} \\
+% E-K capture completeness (RQ1) & \path{E02_capture} & same & \texttt{capture} & Section~\ref{sec:rq1-ek}; Figure~\ref{fig:capture} \\
+% E-G guard challenges (RQ2) & \path{E04_ablations} & same & \texttt{ablations}, \texttt{property\_ablations} & Section~\ref{sec:rq2-guards} \\
+% E-M model checking (RQ2) & \path{E05_model_checking}, \path{E06_counterexamples} & \path{src/heartness/checker.py} via \path{experiments/run.py} & \texttt{checking}, \texttt{counterexamples}; \path{checking.csv} & Section~\ref{sec:rq2-guards} \\
+% E-C correspondence (RQ2) & \path{E15_correspondence} & \path{experiments/correspondence.py} & \texttt{correspondence} & Section~\ref{sec:rq2-guards} \\
+% E-S exhaustive vs.\ sampled (RQ2) & \path{E11_search} & \path{experiments/run.py} & \texttt{search} & Section~\ref{sec:rq2-search} \\
+% E-W withdrawal and rollback (RQ2) & \path{E07_remediation}, \path{E16_recovery} & \path{experiments/run.py}; \path{examples/recovery.py} & \texttt{remediation} & Section~\ref{sec:rq2-enforcement}; Table~\ref{tab:enforcement} \\
+% Mutation and coverage & -- & \path{scripts/mutation.py}, \path{scripts/check_coverage.py} & \path{results/validation/} & Section~\ref{sec:impl} \\
+% E-O live overhead (RQ3) & \texttt{timing} in each live \path{record.json} & \path{experiments/live/process.py} & \path{live_summary.json} & Section~\ref{sec:rq3} \\
+% E-T scaling (RQ3) & \path{E08_graph_scale}, \path{E08_state_scale}, \path{E13_runtime_cost} & \path{experiments/run.py}, \path{experiments/runtime_cost.py} & \texttt{scale}, \texttt{runtime\_cost}; \path{state_scale.csv}, \path{runtime_cost.csv} & Section~\ref{sec:rq3} \\
+% E-R conformance (RQ3) & \path{E09_conformance}; \path{results/raw/realistic-20261106T211001890754Z/} & \path{src/heartness/monitor.py} via \path{experiments/run.py}; \path{experiments/realistic.py} & \texttt{conformance}; \path{results/processed/realistic.json} & Section~\ref{sec:rq3} \\
+% \bottomrule
+% \end{tabular*}
+% \end{table*}
+
+% %\paragraph{Tracing a single number.} Every number in the paper is a macro generated by \path{scripts/paper_macros.py}, including the bodies of Tables~\ref{tab:live-models}--\ref{tab:live-late} and the data of the figures. \path{results/processed/paper_macro_index.json} records, for each macro, its value and the file it was computed from. Macros prefixed \texttt{LiveE}, \texttt{LiveC} and \texttt{LiveL} come from the ExpeL-style, curation and late-fault slices; the others come from the synthetic campaign, the Voyager replay or \path{results/validation/}.
+
+% \subsection{Live Raw Data}\label{app:live}
+% The live study ran on the Fir cluster of the Digital Research Alliance of Canada, with Ollama v0.32.14, temperature~0 and fixed per-request seeds. Each slice is one pipeline run, linked from \path{results/raw/} as in Table~\ref{tab:app-live}, and its configuration is in \path{hpc/config/}.
+
+% \begin{table}[h]
+% \caption{The three live slices.}\label{tab:app-live}
+% \footnotesize\setlength{\tabcolsep}{3pt}
+% \begin{tabular*}{\textwidth}{@{\extracolsep\fill}L{3.1cm}L{3.3cm}L{3.0cm}L{3.8cm}@{}}
+% \toprule
+% Slice & Run directory under \path{results/raw/hpc/fir/} & Link & Configuration \\
+% \midrule
+% ExpeL-style & \path{am-20261107-060101} & \path{results/raw/live-fir} & \path{hpc/config/experiments.fir.json} \\
+% Curation & \path{am-20261107-080855} & \path{results/raw/live-fir-curate} & \path{hpc/config/experiments.fir-curate.json} \\
+% Curation, late faults & \path{am-20261107-192325} & \path{results/raw/live-fir-late} & \path{hpc/config/experiments.fir-late.json} \\
+% \bottomrule
+% \end{tabular*}
+% \end{table}
+
+% Each run directory holds \path{setup/} (model digests, dataset hashes and setup logs), \path{collected/} (run manifest, completeness and the inference device of every model server) and \path{live/}. Under \path{live/<model>/<fault>/seed-<n>/} (with an extra \path{humaneval_expel/} level before the fault in the ExpeL-style slice), where the fault is \texttt{F1} (print), \texttt{F2} (stringify), \texttt{F3} (floor division) or \texttt{clean}, \path{record.json} holds the full run: configuration, every revision with its sources, dependencies and experiences, the event history, the roots, the deployments, the suspension set of every remedy, the similarity and judge scores, the timings and the held-out behaviour per remedy. \path{oracle.json} holds the labels of both oracle judges, and \path{supplement.json} the revalidation variants. Remedy names in the records are \texttt{R1\_delete\_root}, \texttt{R2\_tfidf}, \texttt{R3\_embed}, \texttt{R4\_judge}, \texttt{H}, \texttt{H\_noEME}, \texttt{H\_noDeps}, \texttt{H\_local}, \texttt{HS\_judge}, \texttt{HS\_embed}, \texttt{T\_since\_fault}, \texttt{A\_all\_learned}, \texttt{H\_faulty\_root} and \texttt{H\_EMEfail}. \path{llm_cache/} holds every model response keyed by a digest of model, prompt and options, so rerunning a cell with the cache in place replays the run without a model server.
+
+
 
 \end{document}
