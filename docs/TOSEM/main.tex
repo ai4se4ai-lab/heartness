@@ -2563,24 +2563,21 @@ Qwen2.5-Coder 7B & 15 & 15 & 12 & 12 & 29.0 & 13.0 & 8.6 & 0.8 & 0.0 & 0.03 & 0.
 
 
 \begin{abstract}
-Self-evolving LLM agents rewrite their own harness (memories, skills and system prompts) from
-experience, so the harness becomes configuration that changes itself in production. When one
-learned lesson is wrong, it does not stay put: it is merged into skills, compiled into deployed
-prompts and re-learned through the agent's own behaviour, so deleting it leaves its derivatives in
-use. Build systems and version control solve this with declared dependencies, which harness state
-lacks. A synthesis of 31 studies shows that current mechanisms record \emph{lineage} (what each entry was derived from) when memory is
-written, repair a single session or screen new state. None of the screened mechanisms follows lineage through the agent's
-behaviour, and none keeps what derives from withdrawn state out of later admissions, rollbacks and deployments. We present \sys{}, a model-driven approach in which a trusted controller records, on the host side,
-what every generation step and agent run was exposed to. This includes \emph{experience-mediated
-exposure}, where a lesson shapes a run whose outcome becomes a new lesson. Withdrawing a faulty
-revision suspends its exposure closure in every deployment, and the same closure check guards every
-later admission and rollback. The suspension invariant is supported by a proof sketch and by bounded
-model checking with two independent encodings. In a live study, five open-weight LLMs evolved a coding harness on HumanEval+ under two
-self-evolution policies (\LiveTotalRuns{} runs plus a \LiveLRuns{}-run late-fault slice). One
-corrupted feedback message spread beyond its root in \LivePropagatedAll{} of \LiveFaultyRuns{}
-faulty runs. Deleting the root removed none of the contamination. Withdrawal suspended every
-contaminated revision created after the fault, as a rollback to before the fault did, and
-suspended \LiveLSavedPct\% less than that rollback when the fault was planted late.
+Self-evolving LLM agents rewrite their own harness (memory, skills, prompts) from
+experience. When a learned lesson is wrong, it spreads into skills, deployed prompts and new
+lessons, so deleting it leaves its derivatives in use. A synthesis of 31 studies shows that existing
+mechanisms record \emph{lineage} only when memory is written, repair a single session or screen new
+state. None follows lineage through the agent's behaviour or keeps state derived from a withdrawn
+lesson out of later admissions, rollbacks and deployments. We present \sys{}, a model-driven
+approach whose trusted controller records what every generation step and agent run was exposed to,
+including \emph{experience-mediated exposure}: a lesson shapes a run whose outcome becomes a new
+lesson. Withdrawing a faulty revision suspends everything recorded as exposed to it, in every
+deployment, and the same check guards every later admission and rollback. Five open-weight LLMs
+evolved a coding harness on HumanEval+ under two policies (\LiveTotalRuns{} runs plus
+\LiveLRuns{} late-fault runs). One corrupted feedback message spread beyond the lesson it produced in
+\LivePropagatedAll{} of \LiveFaultyRuns{} faulty runs, and deleting that lesson removed none of
+it. Withdrawal suspended every post-fault contaminated revision, as a rollback did, and
+\LiveLSavedPct\% less than the rollback for late faults.
 \end{abstract}
 
 

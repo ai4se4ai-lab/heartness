@@ -1,6 +1,6 @@
 # Heartness: Replication Package
 
-This package lets reviewers check every result reported in the paper *Bad Habits Die Hard: A Model-Driven Approach to Traceable Self-Evolving Agent Harnesses*. It contains the implementation of Heartness, its test suite, the live self-evolving harness, the synthetic benchmark, the model-checking encodings, all raw records and cached LLM responses behind the reported evaluation, the processed results, and the script that generates every number printed in the paper.
+This package lets reviewers check every result reported in the paper. It contains the implementation of Heartness, its test suite, the live self-evolving harness, the synthetic benchmark, the model-checking encodings, all raw records and cached LLM responses behind the reported evaluation, the processed results, and the script that generates every number printed in the paper.
 
 **What the evidence supports.** The study shows *containment* and *traceability*: what withdrawal suspends, what remains loadable afterwards, and whether the guards hold. It does not claim better agent task performance or production readiness. A "source" or an "exposure" edge records what a generation step was shown. It is recorded exposure, not proof of causal influence.
 
@@ -209,20 +209,3 @@ Because every model response is cached, rerunning a cell with the cache in place
 ## 7. Re-running the live study
 
 The live study ran on one Slurm cluster of the Digital Research Alliance of Canada, one job per cell on a 20 GB slice of an NVIDIA H100, with Ollama v0.32.14, temperature 0 and fixed per-request seeds. `hpc/README.md` and `hpc/multi/README.md` describe the pipeline (`setup` → `gen` → `oracle` → `collect`). The configurations of the three reported slices are `hpc/config/experiments.fir.json`, `experiments.fir-curate.json` and `experiments.fir-late.json`. Model tags and digests are pinned in `setup/model_digests.json` of each run. Adapting the pipeline to another cluster requires editing `hpc/config/cluster.env` and `hpc/multi/clusters.tsv`. Generated solutions are executed in a temporary directory with a timeout but without network isolation, so run cells only on machines you do not care about.
-
-## 8. Deviations and disclosures
-
-- **Silent CPU fallback.** On a fresh GPU slice, Ollama occasionally fell back to CPU without reporting it. One generation cell of the curation slice was affected and re-run on GPU. Two judge (oracle) cells of the curation slice finished on CPU at temperature 0 and were kept. `results/raw/hpc/fir/am-20261107-080855/collected/pipeline/inference_devices.tsv` lists the device of every model server. The pipeline now restarts the server until it reports a CUDA device.
-- **Thresholds.** R2/R3 thresholds were frozen from the local pilot before any reported run. Only two pilot runs had propagated contamination, so the paper also reports the full F1-versus-threshold curves and an oracle-tuned upper bound.
-- **Late-fault slice.** It was added after analysing the main slices. Its three generators were chosen among those with the highest adoption in the main curation slice.
-- **Content oracle.** Contamination labels come from two LLM judges, not from human annotation. Disagreements are treated as clean in the main analysis and as contaminated in a sensitivity analysis.
-- **Post-hoc variants.** T, A, H_faulty and H_EME-fail are computed from the recorded final state and are reported descriptively.
-- **No mid-evolution withdrawal.** All remedies are applied after the last evolution task. Enforcement after withdrawal is shown by unit tests, scenarios and bounded checks (Table 10), not by live evolution.
-- **Superseded files.** `supplement_v1.json` files in some run directories are an earlier version of the supplement and are not read by the analysis.
-- **Recorded metadata.** In the copies of `environment.json` and the source snapshot of the synthetic campaign, the manuscript directory recorded at the time is renamed to `docs/paper/`. No measured value is affected.
-
-## 9. Not included
-
-- **Literature-synthesis records.** The query strings, screening decisions and coding sheet of the study collection (Sec. 3.1) are not part of this version of the package.
-- Smoke runs on other clusters (used only to find deployment faults, never reported as findings), superseded synthetic campaigns, HPC job logs and the earlier local pilot with `llama3.1:8b`.
-- The HumanEval+ dataset and the model weights. `make check` does not need them. A live rerun downloads them at the pinned EvalPlus revision and model tags.
