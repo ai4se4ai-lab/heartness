@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/heartness-icon.png" alt="Heartness: a heart with branching revision nodes" width="160" height="160">
+</p>
+
 # Heartness
 
 Heartness investigates traceable state evolution and withdrawal in AI harnesses
@@ -296,16 +300,3 @@ file revision replay, not reconstruction of autonomous skill derivation.
 - `results/validation/`: tests, coverage and targeted mutation output (`make validate`).
 - `hpc/`, `hpc/multi/README.md`: batch pipeline and multi-cluster operation.
 - `reviews/`: automated reviewer rounds, actions and unresolved concerns.
-
-Limits stated in the paper: for the planted early faults, closure-based withdrawal
-removes every contaminated derivative but is nearly as conservative as a rollback to
-before the fault, because both policies broadcast synthesized state into later
-contexts. Content detectors are more precise but miss contamination folded into skills
-and profiles. Root identification is given to every remedy, not evaluated. Full captured
-lineage ties capture-only graph queries by design; incomplete capture loses true
-impacts. Finite verdict agreement does not prove implementation refinement; replay found
-a shared abstract-model error in the first campaign. Hidden actions evade an
-observation-based monitor. The live study ran on one cluster and one benchmark
-(HumanEval+); synthetic data and limited public file replay do not establish real
-deployment utility, causal diagnosis or safe natural-language content. Review
-`FINAL_REPORT.md` for completion status.
